@@ -1,0 +1,21 @@
+{
+  "name": "@perez-studio/opal-icons-svelte",
+  "version": "0.1.0",
+  "description": "Opal icons for Svelte",
+  "type": "module",
+  "sideEffects": false,
+  "svelte": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "svelte": "./src/index.js", "default": "./src/index.js" },
+    "./icons/*": { "types": "./src/icons/*.d.ts", "default": "./src/icons/*.js" }
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": { "svelte": ">=4" },
+  "devDependencies": { "svelte": "5.1.9" },
+  "repository": { "type": "git", "url": "https://github.com/Perez-Studio/opal-icons.git", "directory": "packages/svelte" },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" }
+}

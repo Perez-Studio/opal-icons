@@ -1,0 +1,27 @@
+{
+  "name": "@perez-studio/opal-icons-react",
+  "version": "0.1.0",
+  "description": "Opal icons as React components",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.6.3"
+  },
+  "repository": { "type": "git", "url": "https://github.com/Perez-Studio/opal-icons.git", "directory": "packages/react" },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" }
+}

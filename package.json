@@ -1,0 +1,10 @@
+{
+  "name": "opal-icons-workspace",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "generate": "python3 -I tools/build_packages.py",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  }
+}
