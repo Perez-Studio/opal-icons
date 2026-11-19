@@ -1,4 +1,6 @@
-"""Audit every icon in icons.json for size, centring and stroke spacing.
+"""Audit every icon (svg/ drawings) for one line weight, size, centring and stroke spacing.
+
+Every outline must use stroke-width 1.6 with round caps and joins on the 24x24 grid; that rule has no exceptions.
 
 Known exceptions (mostly small glyphs such as carets and maths signs) are recorded in
 tools/audit-baseline.json, so CI fails only on new or changed problems.
@@ -15,6 +17,7 @@ sys.path.insert(0, HERE)
 sys.argv.insert(1, HERE)  # gaps.py reads argv[1] as its folder
 import gaps  # noqa: E402
 from bounds import bounds  # noqa: E402
+import opal_data  # noqa: E402
 
 BASELINE = os.path.join(HERE, 'audit-baseline.json')
 
@@ -37,7 +40,19 @@ def problems(fill, stroke):
 
 
 def main():
-    icons = json.load(open(os.path.join(os.path.dirname(HERE), 'icons.json')))['icons']
+    icons = opal_data.load()['icons']
+    weight = {i['name']: opal_data.read_svg(i['name'])[2] for i in icons}
+    weight = {k: v for k, v in weight.items() if v}
+    meta_names = {i['name'] for i in icons}
+    files = {f[:-4] for f in os.listdir(opal_data.SVG_DIR) if f.endswith('.svg')}
+    if weight or files != meta_names:
+        for k, v in sorted(weight.items()):
+            print(f'  WEIGHT  {k}: {"; ".join(v)}')
+        for k in sorted(files - meta_names):
+            print(f'  NO METADATA  svg/{k}.svg has no entry in icons.json')
+        for k in sorted(meta_names - files):
+            print(f'  NO DRAWING  {k} is in icons.json but svg/{k}.svg is missing')
+        sys.exit(1)
     found = {i['name']: problems(i['fill'], i['stroke']) for i in icons}
     found = {k: v for k, v in found.items() if v}
     if '--write-baseline' in sys.argv:

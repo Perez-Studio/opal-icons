@@ -1,18 +1,28 @@
 # Opal Icons
 
-The icon set for Admiral and Downballot: a 24 px grid, 1.6 px rounded strokes, and a soft fill at 12% of the line colour.
+The icon set for Admiral and Downballot: a 24 px grid, one 1.6 px rounded line for every icon, and a soft fill at 12% of the line colour.
 
-- `icons.json` is the source of truth: every icon's fill and stroke paths, its status (`set`, `draft` or `mockup`), aliases and the batch pick lists.
-- `sf-symbols.json` / `sf-symbols.csv` track which SF Symbols families Opal covers.
-- `tools/` holds the drawing helpers, audits and page builders (see `tools/update.py`).
+## What's where
+
+- `svg/<name>.svg` is the source drawing for each icon: a 24×24 SVG with an optional fill path and one outline path (`stroke-width="1.6"`, round caps and joins). Edit these.
+- `icons.json` holds the metadata: label, status (`set`, `draft` or `mockup`), aliases, missing icons and the batch pick lists.
+- `opal-icons.svg` is a generated sprite with every icon as a `<symbol>`.
+- `packages/react`, `packages/svelte` and the Swift package (`Package.swift`, `Sources/OpalIcons`) are generated from the two sources above.
+- `sf-symbols.json` / `sf-symbols.csv` track which SF Symbols families Opal covers; `tools/` holds the helpers, audits and generators.
+
+Every icon ships, whatever its status. Check `iconMeta` (React), `icon.status` (Svelte) or `OpalIcon.status` (Swift) if a screen should only use reviewed icons.
 
 ## Using the icons
 
-Every icon has a status: `set` (reviewed), `draft` (drawn in a batch, waiting for review) or `mockup` (found in a mockup, not yet in the set). All of them ship; check `iconMeta` (React), `icon.status` (Svelte) or `OpalIcon.status` (Swift) if a screen should only use reviewed icons.
+### SVG files
 
-### SVG
+Use `svg/<name>.svg` directly. Both layers use `currentColor`, so they take the surrounding text colour.
 
-Plain files in `svg/`, one per icon. Both layers use `currentColor`, so they take the surrounding text colour.
+### Sprite
+
+```html
+<svg width="24" height="24"><use href="opal-icons.svg#session"/></svg>
+```
 
 ### React
 
@@ -24,7 +34,7 @@ npm install @perez-studio/opal-icons-react
 import { SessionIcon, NewSessionIcon } from '@perez-studio/opal-icons-react';
 
 <SessionIcon size={20} />
-<NewSessionIcon strokeWidth={2} fill={false} title="New session" />
+<NewSessionIcon fill={false} title="New session" />
 ```
 
 ### Svelte
@@ -47,21 +57,29 @@ Both packages publish to GitHub Packages, so projects need this line in their `.
 @perez-studio:registry=https://npm.pkg.github.com
 ```
 
-### Swift (SwiftUI)
+### Swift (SF Symbols)
 
-Add `https://github.com/Perez-Studio/opal-icons.git` as a Swift package, then:
+Add `https://github.com/Perez-Studio/opal-icons.git` as a Swift package. Every icon is a custom SF Symbol in the package's asset catalog, so it sizes with text, sits on the baseline like a system symbol and follows `.font`, `.imageScale` and `.foregroundStyle`:
 
 ```swift
 import OpalIcons
 
-OpalIconView(.session, size: 20)
+Image(opal: .session)
+    .font(.body)
     .foregroundStyle(.secondary)
+
+Label("Sessions", opal: .session)
+
+UIImage(opal: .newSession, with: UIImage.SymbolConfiguration(textStyle: .headline))
 ```
+
+The symbols keep Opal's single line weight at every font weight, and they are outline-only: SF Symbols draw every layer at full strength in monochrome, so the 12% fill layer is left out.
 
 ## Changing icons
 
-1. Edit `icons.json` (or draw a batch with the helpers in `tools/`).
-2. `python3 -I tools/audit.py` checks size, centring and stroke spacing.
-3. `python3 -I tools/build_packages.py` regenerates `svg/`, the React and Svelte icon modules and the Swift data.
+1. Edit or add `svg/<name>.svg` (and its metadata in `icons.json`), or draw a batch with the helpers in `tools/`.
+2. `python3 -I tools/audit.py` checks the line weight (1.6, round caps and joins, 24×24 grid, no exceptions), plus size, centring and stroke spacing.
+3. `python3 -I tools/build_packages.py` regenerates the sprite and the React, Svelte and Swift sources.
+4. On a Mac, `sh tools/make_symbols.sh` regenerates the SF Symbols (it outlines the strokes with CoreGraphics).
 
-CI runs all three on every pull request, then builds and tests the React, Svelte and Swift packages.
+CI runs the audit and checks that the generated files and SF Symbols are up to date on every pull request, then builds and tests the React, Svelte and Swift packages.

@@ -10,8 +10,9 @@ concurrency:
   cancel-in-progress: true
 
 # All jobs run on the org's self-hosted Linux runners. The Swift job checks the
-# portable core (icon data and path parser); the SwiftUI view only builds on Apple
-# platforms, so test it locally with `swift test` on a Mac.
+# portable core (icon names and symbol templates); the SwiftUI and UIKit helpers only build on Apple
+# platforms, so test it locally with `swift test` on a Mac. SF Symbols are generated on a Mac
+# (sh tools/make_symbols.sh); the generate job checks they match the svg/ drawings.
 jobs:
   icons:
     name: Audit and generate
