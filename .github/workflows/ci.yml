@@ -5,10 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# All jobs run on the org's self-hosted Linux runners. The Swift job checks the
+# portable core (icon data and path parser); the SwiftUI view only builds on Apple
+# platforms, so test it locally with `swift test` on a Mac.
 jobs:
   icons:
     name: Audit and generate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, homelab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +30,7 @@ jobs:
 
   js:
     name: React and Svelte
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, homelab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,8 +43,21 @@ jobs:
 
   swift:
     name: Swift
-    runs-on: macos-15
+    runs-on: [self-hosted, homelab]
     steps:
       - uses: actions/checkout@v4
+      - name: Install Swift if the runner has none
+        run: |
+          if command -v swift >/dev/null; then swift --version; exit 0; fi
+          SWIFTLY_HOME="$HOME/.local/share/swiftly"
+          if [ ! -x "$SWIFTLY_HOME/bin/swiftly" ]; then
+            cd "$RUNNER_TEMP"
+            curl -fsSL -O "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz"
+            tar zxf "swiftly-$(uname -m).tar.gz"
+            ./swiftly init --assume-yes --quiet-shell-followup --skip-install
+          fi
+          . "$SWIFTLY_HOME/env.sh"
+          swiftly install 6.0 --use --assume-yes
+          echo "$SWIFTLY_HOME/bin" >> "$GITHUB_PATH"
       - run: swift build
       - run: swift test
