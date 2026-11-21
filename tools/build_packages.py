@@ -6,6 +6,7 @@ Outputs:
   packages/react/src/icons.ts, meta.ts              one React component per icon (SessionIcon, ...)
   packages/svelte/src/icons/<name>.js + index.js    icon data for <OpalIcon icon={...} />
   Sources/OpalIcons/OpalIconData.swift              Swift names and statuses for Image(opal: .session)
+  docs/icons.md + docs/previews/<name>.svg          browsable catalogue on GitHub
 
 The SF Symbol templates (Sources/OpalIcons/Resources/OpalIcons.xcassets) need macOS:
   sh tools/make_symbols.sh
@@ -56,6 +57,44 @@ def outputs():
     files['opal-icons.svg'] = ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n'
                                f'<!-- {HEADER} Use: <svg width="24" height="24"><use href="opal-icons.svg#session"/></svg> -->\n'
                                + '\n'.join(sym) + '\n</svg>\n')
+
+    # Catalogue for GitHub: docs/icons.md with grey previews that read in light and dark themes
+    page = open(os.path.join(HERE, 'pages', 'opal-icons.html')).read()
+    sections = []
+    for m in re.finditer(r'id="s-([\w-]+)".*?<h2[^>]*>(.*?)<span.*?</h2><p>(.*?)</p>', page):
+        sections.append((m.group(1), re.sub(r'<[^>]+>', '', m.group(2)).strip(), re.sub(r'<[^>]+>', '', m.group(3)).strip()))
+    by_cat = {}
+    for i in ICONS:
+        by_cat.setdefault(i['category'], []).append(i)
+        f = f'<path d="{i["fill"]}" fill="#8b949e" fill-opacity="0.25"/>' if i['fill'] else ''
+        files[f'docs/previews/{i["name"]}.svg'] = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none">{f}'
+            f'<path d="{i["stroke"]}" stroke="#8b949e" stroke-width="{SW}" stroke-linecap="round" stroke-linejoin="round"/></svg>\n')
+    counts = {}
+    for i in ICONS:
+        counts[i['status']] = counts.get(i['status'], 0) + 1
+    md = [f'<!-- {HEADER} -->', '# Icon catalogue', '',
+          f'{len(ICONS)} icons: {counts.get("set", 0)} reviewed, {counts.get("draft", 0)} drafts and {counts.get("mockup", 0)} from mockups. '
+          'Each preview links to its source SVG. Names are the same in every package: `session` is `SessionIcon` in React, '
+          '`sessionIcon` in Svelte and `OpalIcon.session` in Swift.', '']
+    md += ['| Section | Icons | Status |', '| --- | --- | --- |']
+    known = [c for c, _, _ in sections if c in by_cat] + [c for c in by_cat if c not in {c for c, _, _ in sections}]
+    title = {c: t for c, t, _ in sections}
+    for c in known:
+        st = sorted({i['status'] for i in by_cat[c]})
+        md.append(f'| [{title.get(c, c)}](#{c}) | {len(by_cat[c])} | {", ".join(st)} |')
+    md.append('')
+    blurb = {c: b for c, _, b in sections}
+    for c in known:
+        md += [f'<a id="{c}"></a>', f'## {title.get(c, c)}', '', blurb.get(c, ''), '', '<table>']
+        row = []
+        for k, i in enumerate(by_cat[c]):
+            row.append(f'<td align="center" width="120"><a href="../svg/{i["name"]}.svg"><img src="previews/{i["name"]}.svg" width="32" height="32" alt="{i["label"]}"></a><br><sub><code>{i["name"]}</code></sub></td>')
+            if len(row) == 6 or k == len(by_cat[c]) - 1:
+                md.append('<tr>' + ''.join(row) + '</tr>')
+                row = []
+        md += ['</table>', '']
+    files['docs/icons.md'] = '\n'.join(md)
 
     # React
     lines = [f'// {HEADER}', "import { createIcon } from './createIcon.js';", '']
@@ -111,15 +150,15 @@ def main():
             if not check:
                 os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
                 open(p, 'w').write(text)
-    d = 'packages/svelte/src/icons'
-    full = os.path.join(REPO, d)
-    if os.path.isdir(full):
-        for f in os.listdir(full):
-            rel = f'{d}/{f}'
-            if re.fullmatch(r'.+\.(js|d\.ts)', f) and rel not in files:
-                stale.append(rel)
-                if not check:
-                    os.remove(os.path.join(REPO, rel))
+    for d, pat in (('packages/svelte/src/icons', r'.+\.(js|d\.ts)'), ('docs/previews', r'.+\.svg')):
+        full = os.path.join(REPO, d)
+        if os.path.isdir(full):
+            for f in os.listdir(full):
+                rel = f'{d}/{f}'
+                if re.fullmatch(pat, f) and rel not in files:
+                    stale.append(rel)
+                    if not check:
+                        os.remove(os.path.join(REPO, rel))
     symbols = stale_symbols()
     if check:
         ok = True
