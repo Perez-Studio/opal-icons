@@ -28,6 +28,8 @@ jobs:
         run: python3 -I tools/build_packages.py --check
       - name: Pages match repo data
         run: python3 -I tools/update.py verify
+      - name: Triage of remaining SF Symbols is current
+        run: python3 -I tools/triage.py --check
 
   js:
     name: React and Svelte
