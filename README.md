@@ -2,6 +2,21 @@
 
 The icon set for Admiral and Downballot: a 24 px grid, one 1.6 px rounded line for every icon, and a soft fill at 12% of the line colour.
 
+## Status
+
+Latest release: **v0.0.1**. See the [release](https://github.com/Perez-Studio/opal-icons/releases/tag/v0.0.1).
+
+- **875 icons:**
+  - 90 reviewed (`set`), from the original Admiral set: 48 concept icons and 42 interface icons.
+  - 776 drafts from batches 1–14, waiting for design review.
+  - 9 found in mockups and not yet added to the set.
+- **SF Symbols coverage:** of 3,802 families, 854 have an Opal icon and 2,533 are still to draw. 287 are restricted to Apple products and 128 come from type, so neither group gets drawn. See [docs/workflow.md](docs/workflow.md).
+- **25 aliases** map names used in the mockups to existing icons. Weak matches are marked for their own icon.
+
+More detail:
+- [docs/drawing-rules.md](docs/drawing-rules.md): the grid, line weight, size and spacing rules, and how icons map to SF Symbols.
+- [docs/workflow.md](docs/workflow.md): picking, drawing, checking and adding a batch, the review pages, the tools and CI.
+
 ## What's where
 
 - `svg/<name>.svg` is the source drawing for each icon: a 24×24 SVG with an optional fill path and one outline path (`stroke-width="1.6"`, round caps and joins). Edit these.
@@ -51,10 +66,13 @@ npm install @perez-studio/opal-icons-svelte
 <OpalIcon icon={sessionIcon} size={20} />
 ```
 
-Both packages publish to GitHub Packages, so projects need this line in their `.npmrc`:
+Both packages publish to GitHub Packages, and they're private, so a project needs two things:
+- this in its `.npmrc`;
+- a GitHub token with `read:packages` in `NODE_AUTH_TOKEN`: a personal access token locally, or the workflow's `GITHUB_TOKEN` in Actions, once the package grants that repository access.
 
 ```
 @perez-studio:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
 ### Swift (SF Symbols)
@@ -82,6 +100,8 @@ The symbols keep Opal's single line weight at every font weight, and they are ou
 3. `python3 -I tools/build_packages.py` regenerates the sprite and the React, Svelte and Swift sources.
 4. On a Mac, `sh tools/make_symbols.sh` regenerates the SF Symbols (it outlines the strokes with CoreGraphics).
 
+For a whole batch (picking, drawing helpers, contact sheets and the review pages), follow [docs/workflow.md](docs/workflow.md).
+
 CI runs the audit and checks that the generated files and SF Symbols are up to date on every pull request, then builds and tests the React, Svelte and Swift packages.
 
 ## Releasing
@@ -99,3 +119,10 @@ The release workflow then audits the drawings, builds and tests the packages, an
 - creates a GitHub release with notes listing icons added, promoted, redrawn and removed, plus a zip of `svg/` and the sprite.
 
 Icon names are part of the API. Adding or redrawing icons is a minor or patch release; removing or renaming one is a major release (the notes flag it). Preview the notes with `python3 -I tools/release_notes.py v0.2.0`.
+
+## Known gaps
+
+- **Drafts need review.** 776 icons are drafts. Promote one by setting its `status` to `"set"` in `icons.json`.
+- **No batch picker.** The script that picked batches was lost; picks are made by hand from `sf-symbols.json` for now (see [docs/workflow.md](docs/workflow.md)).
+- **SF Symbols are outline-only.** There are no filled variants yet for screens that want the soft-fill look on iOS.
+- **Not in the apps yet.** Admiral and Downballot still draw their icons inline; they should move to the packages, using the aliases in `icons.json` to map old names.
