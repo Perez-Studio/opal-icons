@@ -10,10 +10,12 @@ Latest release: **v0.0.1**. See the [release](https://github.com/Perez-Studio/op
   - 90 reviewed (`set`), from the original Admiral set: 48 concept icons and 42 interface icons.
   - 776 drafts from batches 1–14, waiting for design review.
   - 9 found in mockups and not yet added to the set.
-- **SF Symbols coverage:** of 3,802 families, 854 have an Opal icon and 2,533 are still to draw. 287 are restricted to Apple products and 128 come from type, so neither group gets drawn. See [docs/workflow.md](docs/workflow.md).
+- **SF Symbols coverage:** of 3,802 families, 854 have an Opal icon and 2,533 are still to draw. 287 are restricted to Apple products and 128 come from type, so neither group gets drawn. Of the 2,533, 548 are relevant to the products ([docs/triage.md](docs/triage.md)).
 - **25 aliases** map names used in the mockups to existing icons. Weak matches are marked for their own icon.
 
 More detail:
+- [docs/icons.md](docs/icons.md): every icon with a preview, by section.
+- [docs/triage.md](docs/triage.md): the undrawn SF Symbols families sorted into relevant, twins, maybe and out of scope, with the proposed batches 15–25. Each batch has a GitHub issue; the [roadmap issue](https://github.com/Perez-Studio/opal-icons/issues/21) tracks them all.
 - [docs/drawing-rules.md](docs/drawing-rules.md): the grid, line weight, size and spacing rules, and how icons map to SF Symbols.
 - [docs/workflow.md](docs/workflow.md): picking, drawing, checking and adding a batch, the review pages, the tools and CI.
 
