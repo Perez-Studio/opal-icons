@@ -83,3 +83,19 @@ The symbols keep Opal's single line weight at every font weight, and they are ou
 4. On a Mac, `sh tools/make_symbols.sh` regenerates the SF Symbols (it outlines the strokes with CoreGraphics).
 
 CI runs the audit and checks that the generated files and SF Symbols are up to date on every pull request, then builds and tests the React, Svelte and Swift packages.
+
+## Releasing
+
+Tag a commit on `main` and push the tag:
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+The release workflow then audits the drawings, builds and tests the packages, and:
+
+- publishes `@perez-studio/opal-icons-react` and `@perez-studio/opal-icons-svelte` to GitHub Packages at that version;
+- makes the tag the Swift package version;
+- creates a GitHub release with notes listing icons added, promoted, redrawn and removed, plus a zip of `svg/` and the sprite.
+
+Icon names are part of the API. Adding or redrawing icons is a minor or patch release; removing or renaming one is a major release (the notes flag it). Preview the notes with `python3 -I tools/release_notes.py v0.2.0`.

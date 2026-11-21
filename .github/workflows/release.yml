@@ -1,0 +1,71 @@
+name: Release
+
+# Push a tag like v0.1.0 on main to release:
+#   - React and Svelte packages are published to GitHub Packages at that version
+#   - the tag itself is the Swift package version (Swift Package Manager reads git tags)
+#   - a GitHub release gets notes (icons added, redrawn, promoted, removed) and a zip of svg/ + the sprite
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release ${{ github.ref_name }}
+    runs-on: [self-hosted, homelab]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' || { echo "Tag $GITHUB_REF_NAME is not vMAJOR.MINOR.PATCH"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "Tag $GITHUB_REF_NAME is not on main"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit drawings and check generated files
+        run: |
+          python3 -I tools/audit.py
+          python3 -I tools/build_packages.py --check
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@perez-studio'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+      - name: Publish React and Svelte packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm version "$VERSION" --workspaces --no-git-tag-version --allow-same-version
+          npm publish --workspaces
+
+      - name: Release notes and SVG zip
+        run: |
+          python3 -I tools/release_notes.py "$GITHUB_REF_NAME" > release-notes.md
+          python3 -m zipfile -c "opal-icons-svg-$GITHUB_REF_NAME.zip" svg opal-icons.svg README.md
+          cat release-notes.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Opal Icons ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: opal-icons-svg-${{ github.ref_name }}.zip
+          prerelease: ${{ contains(github.ref_name, '-') }}
