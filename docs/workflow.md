@@ -14,7 +14,9 @@ New icons arrive in batches of about 50, chosen from SF Symbols families that Op
 
 ## 1. Pick a batch
 
-Choose about 50 families with `status: "todo"` in `sf-symbols.json` that matter to the products:
+Start from the batch's GitHub issue, which lists its families from [docs/triage.md](triage.md). `tools/triage.py` sorts every undrawn family into `relevant`, `twin` (a renamed copy of a covered family), `maybe` or `out`, and groups the relevant ones into batches. Correct it with `tools/triage-overrides.json`.
+
+The picks should be families with `status: "todo"` in `sf-symbols.json` that matter to the products:
 
 - **Admiral**: a coding-agent desktop app (agent work, files, windows, computer use, security).
 - **Downballot**: a campaign CRM (voters, canvassing, events, outreach, issue tags).
@@ -52,6 +54,7 @@ On macOS, render the sheets with `qlmanage -t -s 1200 -o <outdir> <outdir>/s0.sv
 python3 -I tools/update.py drawn N "One-line description of the batch for the Opal Icons page."
 python3 -I tools/build_packages.py   # sprite, React, Svelte, Swift names
 sh tools/make_symbols.sh             # SF Symbols (macOS)
+python3 -I tools/triage.py           # drops the drawn families from the triage
 python3 -I tools/audit.py
 ```
 
@@ -83,12 +86,13 @@ Merge to `main`, then tag. See [Releasing](../README.md#releasing).
 | `tools/update.py` | Add a drawn batch to the repo and rebuild the review pages; `verify` checks them |
 | `tools/build_packages.py` | Generate the sprite, React, Svelte and Swift sources; `--check` for CI |
 | `tools/make_symbols.sh` + `tools/symbols/` | Generate the SF Symbol templates (macOS, CoreGraphics) |
+| `tools/triage.py` | Sort undrawn families and write `docs/triage.md`; `--check` for CI |
 | `tools/release_notes.py` | Release notes for a tag |
 
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. `.github/workflows/release.yml` runs on version tags. Both use the org's self-hosted Linux runners (`[self-hosted, homelab]`):
 
-- **Audit and generate:** `audit.py`, `build_packages.py --check` (which also catches stale SF Symbols) and `update.py verify`.
+- **Audit and generate:** `audit.py`, `build_packages.py --check` (which also catches stale SF Symbols and the catalogue in `docs/icons.md`), `update.py verify` and `triage.py --check`.
 - **React and Svelte:** `npm ci`, build and test.
 - **Swift:** installs Swift 6.0 with swiftly if the runner has none, then `swift build` and `swift test`. On Linux this covers the icon list and symbol templates. The SwiftUI and UIKit helpers are tested on a Mac.
