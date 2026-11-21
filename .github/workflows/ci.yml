@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# All jobs run on the org's self-hosted Linux runners. The Swift job checks the
+# portable core (icon names and symbol templates); the SwiftUI and UIKit helpers only build on Apple
+# platforms, so test it locally with `swift test` on a Mac. SF Symbols are generated on a Mac
+# (sh tools/make_symbols.sh); the generate job checks they match the svg/ drawings.
+jobs:
+  icons:
+    name: Audit and generate
+    runs-on: [self-hosted, homelab]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit drawings (size, centring, stroke spacing)
+        run: python3 -I tools/audit.py
+      - name: Generated files match icons.json
+        run: python3 -I tools/build_packages.py --check
+      - name: Pages match repo data
+        run: python3 -I tools/update.py verify
+
+  js:
+    name: React and Svelte
+    runs-on: [self-hosted, homelab]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  swift:
+    name: Swift
+    runs-on: [self-hosted, homelab]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Swift if the runner has none
+        run: |
+          SWIFTLY_HOME="$HOME/.local/share/swiftly"
+          export PATH="$SWIFTLY_HOME/bin:$PATH"
+          if ! command -v swift >/dev/null; then
+            if [ ! -x "$SWIFTLY_HOME/bin/swiftly" ]; then
+              cd "$RUNNER_TEMP"
+              curl -fsSL -O "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz"
+              tar zxf "swiftly-$(uname -m).tar.gz"
+              ./swiftly init --assume-yes --quiet-shell-followup --skip-install
+            fi
+            . "$SWIFTLY_HOME/env.sh"
+            # swiftly exits non-zero when optional system packages are missing, even after a good install.
+            swiftly install 6.0 --use --assume-yes || true
+          fi
+          # Those packages need root; install them only where the runner allows it without a password.
+          if sudo -n true 2>/dev/null; then
+            sudo apt-get -y install zip gnupg2 libcurl4-openssl-dev libpython3-dev libxml2-dev libncurses-dev libz3-dev pkg-config zlib1g-dev || true
+          fi
+          swift --version
+          echo "$SWIFTLY_HOME/bin" >> "$GITHUB_PATH"
+      - run: swift build
+      - run: swift test

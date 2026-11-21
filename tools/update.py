@@ -2,7 +2,7 @@
 
 Usage:
   python3 -I tools/update.py drawn 14 "Section blurb for the Opal Icons page."
-      Reads tools/batches/batch14_icons.json, adds the icons to icons.json, marks the
+      Reads tools/batches/batch14_icons.json, writes svg/<name>.svg and adds the icons' metadata to icons.json, marks the
       batch's SF families covered in sf-symbols.json/.csv, and rewrites both pages in tools/pages.
   python3 -I tools/update.py verify
       Checks that the pages' embedded data matches the repo JSON (no changes made).
@@ -14,6 +14,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import opal_data  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -36,7 +39,7 @@ def dumps(o):
 
 
 def load():
-    return (json.load(open(ICONS)), json.load(open(SFJ)), open(OPAL_PAGE).read(), open(SF_PAGE).read())
+    return (opal_data.load(), json.load(open(SFJ)), open(OPAL_PAGE).read(), open(SF_PAGE).read())
 
 
 def verify():
@@ -63,9 +66,10 @@ def drawn(k, blurb):
     # icons.json
     icons['icons'] = [i for i in icons['icons'] if i['category'] != cat]
     for name, (label, f, o, _sf) in batch.items():
+        opal_data.write_svg(name, f, o)
         icons['icons'].append({'name': name, 'label': label, 'category': cat, 'status': 'draft', 'fill': f, 'stroke': o,
                                'sources': [f'Batch {k}'], 'note': f'Batch {k} draft, ready for design review'})
-    json.dump(icons, open(ICONS, 'w'), indent=2)
+    opal_data.save_meta(json.loads(json.dumps(icons)))
 
     # sf-symbols.json and .csv
     fam_to_name = {p['sfFamily']: p['name'] for p in picks.values()}

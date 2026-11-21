@@ -1,0 +1,216 @@
+{
+ "access-denied": [
+  "tight-gap"
+ ],
+ "achievement": [
+  "tight-gap"
+ ],
+ "action": [
+  "off-centre"
+ ],
+ "add": [
+  "small"
+ ],
+ "advanced": [
+  "tight-gap"
+ ],
+ "arrow-down": [
+  "small"
+ ],
+ "arrow-left": [
+  "small"
+ ],
+ "arrow-right": [
+  "small"
+ ],
+ "arrow-up": [
+  "small"
+ ],
+ "avatar": [
+  "tight-gap"
+ ],
+ "balloon": [
+  "tight-gap"
+ ],
+ "caret-down": [
+  "small"
+ ],
+ "caret-left": [
+  "small"
+ ],
+ "caret-right": [
+  "small"
+ ],
+ "caret-up": [
+  "small"
+ ],
+ "checkmark": [
+  "small"
+ ],
+ "close": [
+  "small"
+ ],
+ "color-picker": [
+  "small",
+  "tight-gap"
+ ],
+ "component": [
+  "tight-gap"
+ ],
+ "contact-card": [
+  "tight-gap"
+ ],
+ "continue": [
+  "small"
+ ],
+ "debug": [
+  "tight-gap"
+ ],
+ "disclosure-down": [
+  "small"
+ ],
+ "disclosure-right": [
+  "small"
+ ],
+ "drone": [
+  "tight-gap"
+ ],
+ "equals": [
+  "small"
+ ],
+ "erase": [
+  "tight-gap"
+ ],
+ "fast-mode": [
+  "small"
+ ],
+ "find-location": [
+  "tight-gap"
+ ],
+ "fix": [
+  "small"
+ ],
+ "flip-camera": [
+  "tight-gap"
+ ],
+ "fn": [
+  "small"
+ ],
+ "greater-than": [
+  "small"
+ ],
+ "headquarters": [
+  "tight-gap"
+ ],
+ "less-than": [
+  "small"
+ ],
+ "lint": [
+  "tight-gap"
+ ],
+ "mail": [
+  "tight-gap"
+ ],
+ "mail-merge": [
+  "tight-gap"
+ ],
+ "map-pin": [
+  "tight-gap"
+ ],
+ "minus": [
+  "small"
+ ],
+ "multiply": [
+  "small"
+ ],
+ "open-link": [
+  "small"
+ ],
+ "overseas": [
+  "tight-gap"
+ ],
+ "pause": [
+  "small"
+ ],
+ "percent": [
+  "small"
+ ],
+ "pi": [
+  "small"
+ ],
+ "plan": [
+  "tight-gap"
+ ],
+ "point": [
+  "off-centre"
+ ],
+ "production": [
+  "tight-gap"
+ ],
+ "pull-request": [
+  "tight-gap"
+ ],
+ "recycling": [
+  "tight-gap"
+ ],
+ "remote": [
+  "large"
+ ],
+ "repeat": [
+  "tight-gap"
+ ],
+ "repeat-once": [
+  "tight-gap"
+ ],
+ "required": [
+  "small"
+ ],
+ "return": [
+  "small"
+ ],
+ "route": [
+  "tight-gap"
+ ],
+ "school": [
+  "tight-gap"
+ ],
+ "search": [
+  "tight-gap"
+ ],
+ "select": [
+  "small"
+ ],
+ "settings": [
+  "large"
+ ],
+ "smart-search": [
+  "tight-gap"
+ ],
+ "sports": [
+  "tight-gap"
+ ],
+ "stop": [
+  "small"
+ ],
+ "strikethrough": [
+  "tight-gap"
+ ],
+ "test": [
+  "tight-gap"
+ ],
+ "text-style": [
+  "tight-gap"
+ ],
+ "unread": [
+  "small"
+ ],
+ "vote-by-mail": [
+  "tight-gap"
+ ],
+ "zoom-in": [
+  "tight-gap"
+ ],
+ "zoom-out": [
+  "tight-gap"
+ ]
+}

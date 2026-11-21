@@ -156,7 +156,10 @@ def dots_ring(cx, cy, r, step=45):
     return ''.join(f'M{n(pt(cx, cy, r, a)[0])} {n(pt(cx, cy, r, a)[1])}v.01' for a in range(0, 360, step))
 
 
-ICONS = {i['name']: i for i in json.load(open(os.path.join(REPO, 'icons.json')))['icons']}
+import sys as _sys
+_sys.path.insert(0, HERE)
+import opal_data  # noqa: E402
+ICONS = {i['name']: i for i in opal_data.load()['icons']}
 S = lambda k: ICONS[k]['stroke']
 F = lambda k: ICONS[k]['fill']
 PAGE = 'M7 3.5h7l4.5 4.5v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z'
