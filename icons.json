@@ -13596,6 +13596,162 @@
       "why": "Drop shadow"
     }
   ],
+  "batch15": [
+    {
+      "name": "install-failed",
+      "sfFamily": "arrow.down.app.dashed.trianglebadge.exclamationmark",
+      "sf": "arrow.down.app.dashed.trianglebadge.exclamationmark",
+      "product": "Admiral",
+      "why": "Install failed"
+    },
+    {
+      "name": "typing-focus",
+      "sfFamily": "cursor.rays",
+      "sf": "cursor.rays",
+      "product": "Admiral",
+      "why": "Where the agent will type"
+    },
+    {
+      "name": "drag-between",
+      "sfFamily": "cursorarrow.and.square.on",
+      "sf": "cursorarrow.and.square.on.square.dashed",
+      "product": "Admiral",
+      "why": "Drag between windows"
+    },
+    {
+      "name": "resize-corner",
+      "sfFamily": "cursorarrow.resize.north.east.south.east",
+      "sf": "cursorarrow.resize.north.east.south.east",
+      "product": "Admiral",
+      "why": "Drag a window corner"
+    },
+    {
+      "name": "snap-window",
+      "sfFamily": "interface.window.on",
+      "sf": "interface.window.on.rectangle.dashed",
+      "product": "Admiral",
+      "why": "Move a window into place"
+    },
+    {
+      "name": "private-sessions",
+      "sfFamily": "lock.rectangle.stack",
+      "sf": "lock.rectangle.stack",
+      "product": "Admiral",
+      "why": "Sessions kept private"
+    },
+    {
+      "name": "show-toolbar",
+      "sfFamily": "menubar.arrow.down",
+      "sf": "menubar.arrow.down.rectangle",
+      "product": "Admiral",
+      "why": "Show the toolbar"
+    },
+    {
+      "name": "hide-toolbar",
+      "sfFamily": "menubar.arrow.up",
+      "sf": "menubar.arrow.up.rectangle",
+      "product": "Admiral",
+      "why": "Hide the toolbar"
+    },
+    {
+      "name": "close-mini-window",
+      "sfFamily": "pip.remove",
+      "sf": "pip.remove",
+      "product": "Admiral",
+      "why": "Close the mini window"
+    },
+    {
+      "name": "pointer-off",
+      "sfFamily": "pointer.arrow.ipad",
+      "sf": "pointer.arrow.ipad.slash",
+      "product": "Admiral",
+      "why": "Agent let go of the pointer"
+    },
+    {
+      "name": "workspace-chat",
+      "sfFamily": "rectangle.3.group.bubble",
+      "sf": "rectangle.3.group.bubble",
+      "product": "Admiral",
+      "why": "Chat about a workspace"
+    },
+    {
+      "name": "share-contact",
+      "sfFamily": "arrow.up.and.person.rectangle.turn.right",
+      "sf": "arrow.up.and.person.rectangle.turn.right",
+      "product": "Downballot",
+      "why": "Pass a voter to a teammate"
+    },
+    {
+      "name": "multiple-choice",
+      "sfFamily": "circle.grid.2x2.topleft.checkmark.filled",
+      "sf": "circle.grid.2x2.topleft.checkmark.filled",
+      "product": "Downballot",
+      "why": "Survey question"
+    },
+    {
+      "name": "teams",
+      "sfFamily": "person.2.square.stack",
+      "sf": "person.2.square.stack",
+      "product": "Downballot",
+      "why": "Volunteer teams"
+    },
+    {
+      "name": "email-contact",
+      "sfFamily": "person.crop.square.filled.and.at",
+      "sf": "person.crop.square.filled.and.at.rectangle",
+      "product": "Downballot",
+      "why": "Voter's email"
+    },
+    {
+      "name": "duplicate-contact",
+      "sfFamily": "person.crop.square.on.square.angled",
+      "sf": "person.crop.square.on.square.angled",
+      "product": "Downballot",
+      "why": "Possible duplicate record"
+    },
+    {
+      "name": "water-main",
+      "sfFamily": "pipe.and.drop",
+      "sf": "pipe.and.drop",
+      "product": "Downballot",
+      "why": "Water and sewer issue tag"
+    },
+    {
+      "name": "video-library",
+      "sfFamily": "play.square.stack",
+      "sf": "play.square.stack",
+      "product": "Downballot",
+      "why": "Campaign videos"
+    },
+    {
+      "name": "fit-to-frame",
+      "sfFamily": "rectangle.arrowtriangle.2.inward",
+      "sf": "rectangle.arrowtriangle.2.inward",
+      "product": "Shared",
+      "why": "Scale to fit"
+    },
+    {
+      "name": "fill-frame",
+      "sfFamily": "rectangle.arrowtriangle.2.outward",
+      "sf": "rectangle.arrowtriangle.2.outward",
+      "product": "Shared",
+      "why": "Scale to fill"
+    },
+    {
+      "name": "rows",
+      "sfFamily": "rectangle.grid.1x3",
+      "sf": "rectangle.grid.1x3",
+      "product": "Shared",
+      "why": "Stacked rows layout"
+    },
+    {
+      "name": "grid-3x2",
+      "sfFamily": "rectangle.grid.3x2",
+      "sf": "rectangle.grid.3x2",
+      "product": "Shared",
+      "why": "Six-tile layout"
+    }
+  ],
   "batch1": [
     {
       "name": "archive",
