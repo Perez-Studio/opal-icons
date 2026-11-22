@@ -310,7 +310,7 @@ arrow.counterclockwise,covered,,,,,5,2019,arrows,rewind,,arrow.counterclockwise 
 arrow.counterclockwise.icloud,todo,,,,,2,2019,,,,arrow.counterclockwise.icloud arrow.counterclockwise.icloud.fill,relevant,Security and status
 arrow.down,covered,,,,,12,2019,arrows,arrow-down,,arrow.down arrow.down.app arrow.down.circle arrow.down.square arrow.down.app.fill arrow.down.app.dashed arrow.down.circle.fill arrow.down.square.fill arrow.down.circle.badge.pause arrow.down.circle.badge.xmark arrow.down.circle.badge.pause.fill arrow.down.circle.badge.xmark.fill,,
 arrow.down.and.line.horizontal.and.arrow.up,todo,,,,,1,2022,arrows,,,arrow.down.and.line.horizontal.and.arrow.up,relevant,Arrows and navigation
-arrow.down.app.dashed.trianglebadge.exclamationmark,todo,15,install-failed,Admiral,Install failed,1,2023.3,,,,arrow.down.app.dashed.trianglebadge.exclamationmark,,
+arrow.down.app.dashed.trianglebadge.exclamationmark,covered,15,install-failed,Admiral,Install failed,1,2023.3,,install-failed,,arrow.down.app.dashed.trianglebadge.exclamationmark,,
 arrow.down.applewatch,apple,,,,,1,2023,devices,,,arrow.down.applewatch,,
 arrow.down.backward,todo,,,,,5,2020,arrows,,,arrow.down.backward arrow.down.backward.circle arrow.down.backward.square arrow.down.backward.circle.fill arrow.down.backward.square.fill,relevant,Media
 arrow.down.backward.and.arrow.up.forward,todo,,,,,7,2023,arrows cameraandphotos,,,arrow.down.backward.and.arrow.up.forward arrow.down.backward.and.arrow.up.forward.circle arrow.down.backward.and.arrow.up.forward.square arrow.down.backward.and.arrow.up.forward.rectangle arrow.down.backward.and.arrow.up.forward.circle.fill arrow.down.backward.and.arrow.up.forward.square.fill arrow.down.backward.and.arrow.up.forward.rectangle.fill,relevant,Media
@@ -421,7 +421,7 @@ arrow.up.and.down.text.horizontal,covered,6,line-spacing,Shared,Formatting toolb
 arrow.up.and.line.horizontal.and.arrow.down,todo,,,,,1,2022,arrows,,,arrow.up.and.line.horizontal.and.arrow.down,relevant,Arrows and navigation
 arrow.up.and.person,todo,,,,,1,2020,human,,,arrow.up.and.person.rectangle.portrait,relevant,People and communication
 arrow.up.and.person.rectangle.turn.left,todo,,,,,1,2020,human,,,arrow.up.and.person.rectangle.turn.left,out,
-arrow.up.and.person.rectangle.turn.right,todo,15,share-contact,Downballot,Pass a voter to a teammate,1,2020,human,,,arrow.up.and.person.rectangle.turn.right,,
+arrow.up.and.person.rectangle.turn.right,covered,15,share-contact,Downballot,Pass a voter to a teammate,1,2020,human,share-contact,,arrow.up.and.person.rectangle.turn.right,,
 arrow.up.arrow.down,covered,,,,,5,2019,arrows,up-down-arrows,,arrow.up.arrow.down arrow.up.arrow.down.circle arrow.up.arrow.down.square arrow.up.arrow.down.circle.fill arrow.up.arrow.down.square.fill,,
 arrow.up.backward,todo,,,,,5,2020,arrows,,,arrow.up.backward arrow.up.backward.circle arrow.up.backward.square arrow.up.backward.circle.fill arrow.up.backward.square.fill,relevant,Media
 arrow.up.backward.and.arrow.down.forward,todo,,,,,7,2020,arrows cameraandphotos,,,arrow.up.backward.and.arrow.down.forward arrow.up.backward.and.arrow.down.forward.circle arrow.up.backward.and.arrow.down.forward.square arrow.up.backward.and.arrow.down.forward.rectangle arrow.up.backward.and.arrow.down.forward.circle.fill arrow.up.backward.and.arrow.down.forward.square.fill arrow.up.backward.and.arrow.down.forward.rectangle.fill,twin,arrow.up.left.and.arrow.down.right
@@ -1056,7 +1056,7 @@ circle.grid.2x1,todo,,,,,2,2021,,,,circle.grid.2x1 circle.grid.2x1.fill,maybe,
 circle.grid.2x1.left.filled,todo,,,,,1,2021,,,,circle.grid.2x1.left.filled,maybe,
 circle.grid.2x1.right.filled,todo,,,,,1,2021,,,,circle.grid.2x1.right.filled,maybe,
 circle.grid.2x2,covered,,,,,2,2019.1,,drag-handle,,circle.grid.2x2 circle.grid.2x2.fill,,
-circle.grid.2x2.topleft.checkmark.filled,todo,15,multiple-choice,Downballot,Survey question,1,2025,,,,circle.grid.2x2.topleft.checkmark.filled,,
+circle.grid.2x2.topleft.checkmark.filled,covered,15,multiple-choice,Downballot,Survey question,1,2025,,multiple-choice,,circle.grid.2x2.topleft.checkmark.filled,,
 circle.grid.3x3,covered,6,dial-pad,Downballot,Phone bank dial pad,4,2019,,dial-pad,,circle.grid.3x3 circle.grid.3x3.fill circle.grid.3x3.circle circle.grid.3x3.circle.fill,,
 circle.grid.cross,todo,,,,,2,2020,gaming,,,circle.grid.cross circle.grid.cross.fill,out,
 circle.grid.cross.down,todo,,,,,1,2020,,,,circle.grid.cross.down.fill,maybe,
@@ -1182,15 +1182,15 @@ cube.transparent,covered,5,artifact,Admiral,Published artifacts,2,2020,,artifact
 cup.and.heat.waves,todo,,,,,2,2024,objectsandtools,,,cup.and.heat.waves cup.and.heat.waves.fill,relevant,People and communication
 cup.and.saucer,covered,5,coffee,Downballot,Meet-and-greets,2,2021,objectsandtools,coffee,,cup.and.saucer cup.and.saucer.fill,,
 curlybraces,covered,1,json,Admiral,"JSON, config and tool arguments",3,2020,,json,,curlybraces curlybraces.square curlybraces.square.fill,,
-cursor.rays,todo,15,typing-focus,Admiral,Where the agent will type,1,2019,,,,cursor.rays,,
+cursor.rays,covered,15,typing-focus,Admiral,Where the agent will type,1,2019,,typing-focus,,cursor.rays,,
 cursorarrow,covered,2,cursor,Admiral,Computer use and browser control,6,2020,,cursor,,cursorarrow cursorarrow.slash cursorarrow.square cursorarrow.square.fill cursorarrow.slash.square cursorarrow.slash.square.fill,,
-cursorarrow.and.square.on,todo,15,drag-between,Admiral,Drag between windows,1,2020,,,,cursorarrow.and.square.on.square.dashed,,
+cursorarrow.and.square.on,covered,15,drag-between,Admiral,Drag between windows,1,2020,,drag-between,,cursorarrow.and.square.on.square.dashed,,
 cursorarrow.click,covered,3,click,Admiral,Computer use: click step,2,2020,,click,,cursorarrow.click cursorarrow.click.badge.clock,,
 cursorarrow.click.2,covered,10,double-click,Admiral,Computer use: double-click,1,2020,,double-click,,cursorarrow.click.2,,
 cursorarrow.motionlines,covered,7,move-pointer,Admiral,Computer use: pointer moves,1,2020,,move-pointer,,cursorarrow.motionlines,,
 cursorarrow.motionlines.click,covered,12,fast-click,Admiral,Computer use: quick click,1,2020,,fast-click,,cursorarrow.motionlines.click,,
 cursorarrow.rays,covered,12,cursor-highlight,Admiral,Highlight the pointer,1,2020,,cursor-highlight,,cursorarrow.rays,,
-cursorarrow.resize.north.east.south.east,todo,15,resize-corner,Admiral,Drag a window corner,1,2024.3,,,,cursorarrow.resize.north.east.south.east,,
+cursorarrow.resize.north.east.south.east,covered,15,resize-corner,Admiral,Drag a window corner,1,2024.3,,resize-corner,,cursorarrow.resize.north.east.south.east,,
 curtains.closed,todo,,,,,1,2022,home,,,curtains.closed,out,
 curtains.open,todo,,,,,1,2022,home,,,curtains.open,out,
 cylinder,covered,,,,,2,2020,,database,,cylinder cylinder.fill,,
@@ -2076,7 +2076,7 @@ inset.left.half.square.dashed.micro,todo,,,,,1,2026,editing,,,inset.left.half.sq
 inset.square.dashed.micro,todo,,,,,1,2026,editing,,,inset.square.dashed.micro,maybe,
 interface.window,covered,13,app-window,Admiral,App window,3,2026,,app-window,,interface.window interface.window.dashed interface.window.badge.plus,,
 interface.window.and.pointer.arrow,todo,,,,,1,2026,,,,interface.window.and.pointer.arrow,out,
-interface.window.on,todo,15,snap-window,Admiral,Move a window into place,2,2026,,,,interface.window.on.rectangle interface.window.on.rectangle.dashed,,
+interface.window.on,covered,15,snap-window,Admiral,Move a window into place,2,2026,,snap-window,,interface.window.on.rectangle interface.window.on.rectangle.dashed,,
 interface.window.stack,covered,11,window-stack,Admiral,Several windows open,1,2026,,window-stack,,interface.window.stack,,
 internaldrive,covered,13,internal-drive,Admiral,Local disk,2,2020,objectsandtools,internal-drive,,internaldrive internaldrive.fill,,
 ipad,apple,,,,,5,2020,devices,,,ipad ipad.badge.play ipad.badge.location ipad.badge.checkmark ipad.badge.exclamationmark,,
@@ -2352,7 +2352,7 @@ lock.open.laptopcomputer,covered,14,unlocked-laptop,Admiral,Unlock the machine,1
 lock.open.rotation,todo,,,,,1,2022.1,objectsandtools privacyandsecurity,,,lock.open.rotation,relevant,Security and status
 lock.open.trianglebadge.exclamationmark,todo,,,,,2,2022,home objectsandtools privacyandsecurity,,,lock.open.trianglebadge.exclamationmark lock.open.trianglebadge.exclamationmark.fill,relevant,Security and status
 lock.rectangle.on,todo,,,,,3,2020,objectsandtools privacyandsecurity,,,lock.rectangle.on.rectangle lock.rectangle.on.rectangle.fill lock.rectangle.on.rectangle.dashed,maybe,
-lock.rectangle.stack,todo,15,private-sessions,Admiral,Sessions kept private,2,2020,objectsandtools privacyandsecurity,,,lock.rectangle.stack lock.rectangle.stack.fill,,
+lock.rectangle.stack,covered,15,private-sessions,Admiral,Sessions kept private,2,2020,objectsandtools privacyandsecurity,private-sessions,,lock.rectangle.stack lock.rectangle.stack.fill,,
 lock.rotation,todo,,,,,1,2019,objectsandtools privacyandsecurity,,,lock.rotation,relevant,Security and status
 lock.rotation.open,todo,,,,,1,2019,,,,lock.rotation.open,relevant,Security and status
 lock.shield,covered,,,,,2,2019,objectsandtools privacyandsecurity,admin,,lock.shield lock.shield.fill,,
@@ -2432,8 +2432,8 @@ megaphone,covered,1,outreach,Downballot,Campaigns and outreach,2,2020,objectsand
 memories,todo,,,,,6,2019,arrows,,,memories memories.slash memories.badge.plus memories.badge.minus memories.badge.xmark memories.badge.checkmark,maybe,
 memorychip,covered,1,memory,Admiral,Memory use beside the model chip,2,2020,objectsandtools,memory,,memorychip memorychip.fill,,
 menubar,covered,3,menu-bar,Admiral,Show Admiral in the menu bar,1,2020,,menu-bar,,menubar.rectangle,,
-menubar.arrow.down,todo,15,show-toolbar,Admiral,Show the toolbar,1,2020,,,,menubar.arrow.down.rectangle,,
-menubar.arrow.up,todo,15,hide-toolbar,Admiral,Hide the toolbar,1,2020,,,,menubar.arrow.up.rectangle,,
+menubar.arrow.down,covered,15,show-toolbar,Admiral,Show the toolbar,1,2020,,show-toolbar,,menubar.arrow.down.rectangle,,
+menubar.arrow.up,covered,15,hide-toolbar,Admiral,Hide the toolbar,1,2020,,hide-toolbar,,menubar.arrow.up.rectangle,,
 menubar.dock,todo,,,,,2,2020,,,,menubar.dock.rectangle menubar.dock.rectangle.badge.record,relevant,Files and text
 menucard,covered,12,menu-card,Downballot,Event menu,2,2021,objectsandtools,menu-card,,menucard menucard.fill,,
 message,apple,1,sms,Downballot,SMS consent and texting,11,2019,communication,sms,,message message.fill message.badge message.circle message.badge.fill message.circle.fill message.badge.circle message.badge.waveform message.badge.circle.fill message.badge.filled.fill message.badge.waveform.fill,,
@@ -2628,7 +2628,7 @@ person.2.arrow.trianglehead.counterclockwise,todo,,,,,1,2024,arrows human,,,pers
 person.2.crop.square.stack,todo,,,,,2,2021,human,,,person.2.crop.square.stack person.2.crop.square.stack.fill,out,
 person.2.gobackward,covered,10,recent-contacts,Downballot,Recently contacted,1,2022,,recent-contacts,,person.2.gobackward,,
 person.2.shield,todo,,,,,2,2025,human,,,person.2.shield person.2.shield.fill,relevant,People and communication
-person.2.square.stack,todo,15,teams,Downballot,Volunteer teams,2,2019,,,,person.2.square.stack person.2.square.stack.fill,,
+person.2.square.stack,covered,15,teams,Downballot,Volunteer teams,2,2019,,teams,,person.2.square.stack person.2.square.stack.fill,,
 person.2.wave.2,covered,11,meet-and-greet,Downballot,Meet-and-greet events,2,2021,human,meet-and-greet,,person.2.wave.2 person.2.wave.2.fill,,
 person.3,covered,1,people,Downballot,"A group of people, distinct from sub-agents",2,2019,human,people,,person.3 person.3.fill,,
 person.3.sequence,covered,6,attendees,Downballot,Event attendees and RSVPs,2,2021,human,attendees,,person.3.sequence person.3.sequence.fill,,
@@ -2644,8 +2644,8 @@ person.crop,covered,1,avatar,Shared,Avatar placeholder,43,2019,human,avatar,,per
 person.crop.artframe,covered,10,headshot,Downballot,Candidate headshots,1,2021,human,headshot,,person.crop.artframe,,
 person.crop.rectangle.stack,covered,13,contact-cards,Downballot,Contact cards,2,2021,human,contact-cards,,person.crop.rectangle.stack person.crop.rectangle.stack.fill,,
 person.crop.square.fill.and.at,todo,,,,,1,2020,,,,person.crop.square.fill.and.at.rectangle,out,
-person.crop.square.filled.and.at,todo,15,email-contact,Downballot,Voter's email,2,2021,human,,,person.crop.square.filled.and.at.rectangle person.crop.square.filled.and.at.rectangle.fill,,
-person.crop.square.on.square.angled,todo,15,duplicate-contact,Downballot,Possible duplicate record,2,2024,human,,,person.crop.square.on.square.angled person.crop.square.on.square.angled.fill,,
+person.crop.square.filled.and.at,covered,15,email-contact,Downballot,Voter's email,2,2021,human,email-contact,,person.crop.square.filled.and.at.rectangle person.crop.square.filled.and.at.rectangle.fill,,
+person.crop.square.on.square.angled,covered,15,duplicate-contact,Downballot,Possible duplicate record,2,2024,human,duplicate-contact,,person.crop.square.on.square.angled person.crop.square.on.square.angled.fill,,
 person.fill.and.arrow.left.and.arrow.right,todo,,,,,1,2020,,,,person.fill.and.arrow.left.and.arrow.right,relevant,People and communication
 person.fill.and.arrow.left.and.arrow.right.outward,todo,,,,,1,2024,human,,,person.fill.and.arrow.left.and.arrow.right.outward,relevant,People and communication
 person.fill.checkmark,covered,10,confirmed,Downballot,Confirmed supporter,1,2020,human,confirmed,,person.fill.checkmark,,
@@ -2724,9 +2724,9 @@ pin,covered,,,,,8,2019,objectsandtools,pin,,pin pin.fill pin.slash pin.circle pi
 pip,covered,8,picture-in-picture,Admiral,Floating preview window,2,2020,,picture-in-picture,,pip pip.fill,,
 pip.enter,covered,11,mini-window,Admiral,Open in a mini window,1,2020,,mini-window,,pip.enter,,
 pip.exit,covered,12,exit-mini-window,Shared,Leave the mini window,1,2020,,exit-mini-window,,pip.exit,,
-pip.remove,todo,15,close-mini-window,Admiral,Close the mini window,1,2020,,,,pip.remove,,
+pip.remove,covered,15,close-mini-window,Admiral,Close the mini window,1,2020,,close-mini-window,,pip.remove,,
 pip.swap,covered,14,swap-mini-window,Admiral,Swap the mini window,1,2020,,swap-mini-window,,pip.swap,,
-pipe.and.drop,todo,15,water-main,Downballot,Water and sewer issue tag,2,2022,home,,,pipe.and.drop pipe.and.drop.fill,,
+pipe.and.drop,covered,15,water-main,Downballot,Water and sewer issue tag,2,2022,home,water-main,,pipe.and.drop pipe.and.drop.fill,,
 pizza.slice,covered,8,pizza,Downballot,Volunteer pizza nights,2,2026,objectsandtools,pizza,,pizza.slice pizza.slice.fill,,
 pl.button.horizontal,todo,,,,,2,2026,gaming,,,pl.button.horizontal pl.button.horizontal.fill,out,
 placeholdertext,covered,13,placeholder-text,Admiral,Placeholder text,1,2020,,placeholder-text,,placeholdertext.fill,,
@@ -2750,7 +2750,7 @@ play.display,todo,,,,,1,2022,devices,,,play.display,relevant,Media
 play.house,todo,,,,,2,2023,media,,,play.house play.house.fill,relevant,"Places, maps and events"
 play.laptopcomputer,todo,,,,,1,2022,devices,,,play.laptopcomputer,relevant,Media
 play.rectangle.on,todo,,,,,4,2021,,,,play.rectangle.on.rectangle play.rectangle.on.rectangle.fill play.rectangle.on.rectangle.circle play.rectangle.on.rectangle.circle.fill,maybe,
-play.square.stack,todo,15,video-library,Downballot,Campaign videos,2,2022.1,media,,,play.square.stack play.square.stack.fill,,
+play.square.stack,covered,15,video-library,Downballot,Campaign videos,2,2022.1,media,video-library,,play.square.stack play.square.stack.fill,,
 play.tv,todo,,,,,2,2020.1,devices,,,play.tv play.tv.fill,relevant,Media
 playpause,covered,6,play-pause,Shared,Toggle playback,4,2019,media,play-pause,,playpause playpause.fill playpause.circle playpause.circle.fill,,
 playstation.logo,apple,,,,,1,2022,gaming,,,playstation.logo,,
@@ -2796,7 +2796,7 @@ pointer.arrow,todo,,,,,6,2025,,,,pointer.arrow pointer.arrow.slash pointer.arrow
 pointer.arrow.and.square.on,todo,,,,,1,2025,accessibility,,,pointer.arrow.and.square.on.square.dashed,out,
 pointer.arrow.click,todo,,,,,2,2025,accessibility,,,pointer.arrow.click pointer.arrow.click.badge.clock,twin,cursorarrow.click
 pointer.arrow.click.2,todo,,,,,1,2025,accessibility,,,pointer.arrow.click.2,twin,cursorarrow.click.2
-pointer.arrow.ipad,todo,15,pointer-off,Admiral,Agent let go of the pointer,6,2025,,,,pointer.arrow.ipad pointer.arrow.ipad.slash pointer.arrow.ipad.square pointer.arrow.ipad.square.fill pointer.arrow.ipad.slash.square pointer.arrow.ipad.slash.square.fill,,
+pointer.arrow.ipad,covered,15,pointer-off,Admiral,Agent let go of the pointer,6,2025,,pointer-off,,pointer.arrow.ipad pointer.arrow.ipad.slash pointer.arrow.ipad.square pointer.arrow.ipad.square.fill pointer.arrow.ipad.slash.square pointer.arrow.ipad.slash.square.fill,,
 pointer.arrow.ipad.and.square.on,todo,,,,,1,2025,accessibility,,,pointer.arrow.ipad.and.square.on.square.dashed,out,
 pointer.arrow.ipad.rays,todo,,,,,1,2025,accessibility,,,pointer.arrow.ipad.rays,out,
 pointer.arrow.motionlines,todo,,,,,1,2025,accessibility,,,pointer.arrow.motionlines,twin,cursorarrow.motionlines
@@ -2895,7 +2895,7 @@ recordingtape,covered,2,voicemail,Downballot,Left a voicemail outcome,4,2019,com
 rectangle,covered,7,rectangle,Shared,Shape tool,28,2019,editing human shapes,rectangle,,rectangle rectangle.fill rectangle.slash rectangle.dashed rectangle.portrait rectangle.badge.plus rectangle.roundedtop rectangle.slash.fill rectangle.badge.minus rectangle.badge.xmark rectangle.portrait.fill rectangle.roundedbottom rectangle.badge.sparkles rectangle.portrait.slash rectangle.badge.checkmark rectangle.fill.badge.plus rectangle.roundedtop.fill rectangle.fill.badge.minus rectangle.fill.badge.xmark rectangle.badge.person.crop rectangle.roundedbottom.fill rectangle.badge.sparkles.fill rectangle.dashed.badge.record rectangle.portrait.badge.plus rectangle.portrait.slash.fill rectangle.fill.badge.checkmark rectangle.fill.badge.person.crop rectangle.portrait.badge.plus.fill,,
 rectangle.2.swap,todo,,,,,1,2021,,,,rectangle.2.swap,maybe,
 rectangle.3.group,covered,5,workspaces,Admiral,Several workspaces or projects,3,2021,,workspaces,,rectangle.3.group rectangle.3.group.fill rectangle.3.group.dashed,,
-rectangle.3.group.bubble,todo,15,workspace-chat,Admiral,Chat about a workspace,2,2023,accessibility communication,,,rectangle.3.group.bubble rectangle.3.group.bubble.fill,,
+rectangle.3.group.bubble,covered,15,workspace-chat,Admiral,Chat about a workspace,2,2023,accessibility communication,workspace-chat,,rectangle.3.group.bubble rectangle.3.group.bubble.fill,,
 rectangle.3.group.bubble.left,todo,,,,,2,2021,,,,rectangle.3.group.bubble.left rectangle.3.group.bubble.left.fill,out,
 rectangle.3.offgrid,todo,,,,,2,2019,,,,rectangle.3.offgrid rectangle.3.offgrid.fill,maybe,
 rectangle.3.offgrid.bubble.left,todo,,,,,2,2020,,,,rectangle.3.offgrid.bubble.left rectangle.3.offgrid.bubble.left.fill,maybe,
@@ -2906,8 +2906,8 @@ rectangle.and.hand.point.up.left.filled,todo,,,,,1,2021,human,,,rectangle.and.ha
 rectangle.and.paperclip,covered,11,attachment-card,Admiral,Attached file,1,2019,objectsandtools,attachment-card,,rectangle.and.paperclip,,
 rectangle.and.pencil.and.ellipsis,covered,2,form,Downballot,Sign-up and survey forms,1,2020,editing objectsandtools,form,,rectangle.and.pencil.and.ellipsis,,
 rectangle.and.text.magnifyingglass,covered,11,search-results,Admiral,Search within results,1,2020,accessibility,search-results,,rectangle.and.text.magnifyingglass,,
-rectangle.arrowtriangle.2.inward,todo,15,fit-to-frame,Shared,Scale to fit,1,2020,,,,rectangle.arrowtriangle.2.inward,,
-rectangle.arrowtriangle.2.outward,todo,15,fill-frame,Shared,Scale to fill,1,2020,,,,rectangle.arrowtriangle.2.outward,,
+rectangle.arrowtriangle.2.inward,covered,15,fit-to-frame,Shared,Scale to fit,1,2020,,fit-to-frame,,rectangle.arrowtriangle.2.inward,,
+rectangle.arrowtriangle.2.outward,covered,15,fill-frame,Shared,Scale to fill,1,2020,,fill-frame,,rectangle.arrowtriangle.2.outward,,
 rectangle.bottomhalf.filled,todo,,,,,1,2021,,,,rectangle.bottomhalf.filled,maybe,
 rectangle.bottomhalf.inset.filled,todo,,,,,1,2021,,,,rectangle.bottomhalf.inset.filled,maybe,
 rectangle.bottomthird.inset,todo,,,,,1,2020,,,,rectangle.bottomthird.inset.fill,maybe,
@@ -2925,10 +2925,10 @@ rectangle.fill.on,todo,,,,,4,2019,gaming,,,rectangle.fill.on.rectangle.fill rect
 rectangle.fill.on.rectangle.angled,todo,,,,,1,2019,,,,rectangle.fill.on.rectangle.angled.fill,maybe,
 rectangle.filled.and.hand.point.up.left,todo,,,,,1,2021,human,,,rectangle.filled.and.hand.point.up.left,out,
 rectangle.grid.1x2,todo,,,,,2,2019,,,,rectangle.grid.1x2 rectangle.grid.1x2.fill,out,
-rectangle.grid.1x3,todo,15,rows,Shared,Stacked rows layout,2,2025,,,,rectangle.grid.1x3 rectangle.grid.1x3.fill,,
+rectangle.grid.1x3,covered,15,rows,Shared,Stacked rows layout,2,2025,,rows,,rectangle.grid.1x3 rectangle.grid.1x3.fill,,
 rectangle.grid.2x2,covered,11,grid-2x2,Shared,Tile layout,2,2019,,grid-2x2,,rectangle.grid.2x2 rectangle.grid.2x2.fill,,
 rectangle.grid.3x1,todo,,,,,2,2024.1,,,,rectangle.grid.3x1 rectangle.grid.3x1.fill,out,
-rectangle.grid.3x2,todo,15,grid-3x2,Shared,Six-tile layout,2,2019,,,,rectangle.grid.3x2 rectangle.grid.3x2.fill,,
+rectangle.grid.3x2,covered,15,grid-3x2,Shared,Six-tile layout,2,2019,,grid-3x2,,rectangle.grid.3x2 rectangle.grid.3x2.fill,,
 rectangle.grid.3x3,todo,,,,,2,2024,,,,rectangle.grid.3x3 rectangle.grid.3x3.fill,relevant,"Windows, layout and pointer"
 rectangle.inset,todo,,,,,1,2020,,,,rectangle.inset.fill,maybe,
 rectangle.inset.bottomleading.filled,todo,,,,,1,2021,,,,rectangle.inset.bottomleading.filled,maybe,

@@ -8683,6 +8683,226 @@
         "Batch 14"
       ],
       "note": "Batch 14 draft, ready for design review"
+    },
+    {
+      "name": "install-failed",
+      "label": "Install failed",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "typing-focus",
+      "label": "Typing focus",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "drag-between",
+      "label": "Drag between",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "resize-corner",
+      "label": "Resize corner",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "snap-window",
+      "label": "Snap window",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "private-sessions",
+      "label": "Private sessions",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "show-toolbar",
+      "label": "Show toolbar",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "hide-toolbar",
+      "label": "Hide toolbar",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "close-mini-window",
+      "label": "Close mini window",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "pointer-off",
+      "label": "Pointer off",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "workspace-chat",
+      "label": "Workspace chat",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "share-contact",
+      "label": "Share contact",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "multiple-choice",
+      "label": "Multiple choice",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "teams",
+      "label": "Teams",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "email-contact",
+      "label": "Email contact",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "duplicate-contact",
+      "label": "Duplicate contact",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "water-main",
+      "label": "Water main",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "video-library",
+      "label": "Video library",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "fit-to-frame",
+      "label": "Fit to frame",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "fill-frame",
+      "label": "Fill frame",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "rows",
+      "label": "Rows",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
+    },
+    {
+      "name": "grid-3x2",
+      "label": "Grid 3x2",
+      "category": "batch15",
+      "status": "draft",
+      "sources": [
+        "Batch 15"
+      ],
+      "note": "Batch 15 draft, ready for design review"
     }
   ],
   "aliases": [

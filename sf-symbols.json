@@ -8365,10 +8365,12 @@
   },
   {
    "base": "arrow.down.app.dashed.trianglebadge.exclamationmark",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2023.3",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "install-failed"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "install-failed",
@@ -11355,12 +11357,14 @@
   },
   {
    "base": "arrow.up.and.person.rectangle.turn.right",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [
     "human"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "share-contact"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "share-contact",
@@ -28580,10 +28584,12 @@
   },
   {
    "base": "circle.grid.2x2.topleft.checkmark.filled",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "multiple-choice"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "multiple-choice",
@@ -32072,10 +32078,12 @@
   },
   {
    "base": "cursor.rays",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2019",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "typing-focus"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "typing-focus",
@@ -32137,10 +32145,12 @@
   },
   {
    "base": "cursorarrow.and.square.on",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "drag-between"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "drag-between",
@@ -32266,10 +32276,12 @@
   },
   {
    "base": "cursorarrow.resize.north.east.south.east",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2024.3",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "resize-corner"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "resize-corner",
@@ -56149,10 +56161,12 @@
   },
   {
    "base": "interface.window.on",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2026",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "snap-window"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "snap-window",
@@ -63620,13 +63634,15 @@
   },
   {
    "base": "lock.rectangle.stack",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [
     "objectsandtools",
     "privacyandsecurity"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "private-sessions"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "private-sessions",
@@ -65734,10 +65750,12 @@
   },
   {
    "base": "menubar.arrow.down",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "show-toolbar"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "show-toolbar",
@@ -65753,10 +65771,12 @@
   },
   {
    "base": "menubar.arrow.up",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "hide-toolbar"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "hide-toolbar",
@@ -71327,10 +71347,12 @@
   },
   {
    "base": "person.2.square.stack",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2019",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "teams"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "teams",
@@ -71936,12 +71958,14 @@
   },
   {
    "base": "person.crop.square.filled.and.at",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2021",
    "categories": [
     "human"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "email-contact"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "email-contact",
@@ -71962,12 +71986,14 @@
   },
   {
    "base": "person.crop.square.on.square.angled",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2024",
    "categories": [
     "human"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "duplicate-contact"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "duplicate-contact",
@@ -74201,10 +74227,12 @@
   },
   {
    "base": "pip.remove",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "close-mini-window"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "close-mini-window",
@@ -74241,12 +74269,14 @@
   },
   {
    "base": "pipe.and.drop",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2022",
    "categories": [
     "home"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "water-main"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "water-main",
@@ -74841,12 +74871,14 @@
   },
   {
    "base": "play.square.stack",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2022.1",
    "categories": [
     "media"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "video-library"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "video-library",
@@ -75994,10 +76026,12 @@
   },
   {
    "base": "pointer.arrow.ipad",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "pointer-off"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "pointer-off",
@@ -78909,13 +78943,15 @@
   },
   {
    "base": "rectangle.3.group.bubble",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2023",
    "categories": [
     "accessibility",
     "communication"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "workspace-chat"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "workspace-chat",
@@ -79177,10 +79213,12 @@
   },
   {
    "base": "rectangle.arrowtriangle.2.inward",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "fit-to-frame"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "fit-to-frame",
@@ -79196,10 +79234,12 @@
   },
   {
    "base": "rectangle.arrowtriangle.2.outward",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "fill-frame"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "fill-frame",
@@ -79581,10 +79621,12 @@
   },
   {
    "base": "rectangle.grid.1x3",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "rows"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "rows",
@@ -79655,10 +79697,12 @@
   },
   {
    "base": "rectangle.grid.3x2",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2019",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "grid-3x2"
+   ],
    "opalPlanned": [],
    "batch": 15,
    "batchName": "grid-3x2",
