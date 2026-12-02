@@ -46,11 +46,12 @@ def arc_arrow(cx, cy, r, a0, a1, head=2.25):
     return arc_seg(cx, cy, r, a0, a1) + arrowhead(pt(cx, cy, r, a1), a1 + 90, head)
 
 
-# Budget: a dial in three segments with a dollar sign where the needle would be (performance has a needle).
-G_C, G_R = (12, 13.6), 8.25
-BUDGET_F = 'M%s %sA%s %s 0 1 1 %s %sZ' % (*map(n, pt(*G_C, G_R, 150)), n(G_R), n(G_R), *map(n, pt(*G_C, G_R, 30)))
-BUDGET = (''.join(arc_seg(*G_C, G_R, a0, a1) for a0, a1 in ((150, 212), (231, 309), (328, 390)))
-          + dollar(12, 13.6, 7))
+# Budget: a pie chart with a dollar sign in place of its missing slice (performance is a dial with a needle).
+B_C, B_R = (12, 12.25), 7.75
+BUDGET_F = ('M%s %sV%sA%s %s 0 1 0 %s %sZ'
+            % (n(B_C[0]), n(B_C[1]), n(B_C[1] - B_R), n(B_R), n(B_R), n(B_C[0] + B_R), n(B_C[1])))
+BUDGET = (BUDGET_F + 'M%s %sL%s %s' % (*map(n, B_C), *map(n, pt(*B_C, B_R, 135)))
+          + dollar(16.5, 7, 6))
 
 # Cash flow: money in (up) and money out (down) either side of a dollar sign. swap is two horizontal arrows.
 CASH_FLOW = ('M5.75 19.5V4.5' + arrowhead((5.75, 4.5), -90, 2.75) + 'M18.25 4.5v15' + arrowhead((18.25, 19.5), 90, 2.75)
@@ -78,29 +79,27 @@ CARD_OL = rounded_poly(CARD_PTS, 2)
 CARD_OL_F = CARD_OL + 'L13 9.5Z'
 CARD_OVER = CARD_OL + 'M3.5 7.5h15M6.5 12.5h3' + TRI + TRI_MARK
 
-# Savings: a piggy bank with a coin dropping in.
-P_C, P_RX, P_RY = (11.25, 14.25), 7, 4.5
-_ex = lambda y, side=1: P_C[0] + side * P_RX * math.sqrt(1 - ((y - P_C[1]) / P_RY) ** 2)
-_ey = lambda x, side=-1: P_C[1] + side * P_RY * math.sqrt(1 - ((x - P_C[0]) / P_RX) ** 2)
-PIG_BODY = (f'M{n(_ex(12.5))} 12.5A{n(P_RX)} {n(P_RY)} 0 1 0 {n(_ex(16))} 16'
-            f'H19.5a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-1-1Z')
-PIG = (PIG_BODY + f'M7.5 {n(_ey(7.5, 1) - .6)}V20.5M15.1 {n(_ey(15.1, 1) - .6)}V20.5'
-       + f'M7.75 {n(_ey(7.75))}L8.25 8.25 10.75 {n(_ey(10.75))}' + 'M14.25 12.75v.01' + circ(14, 5.5, 2))
-PIG, SAVINGS_F = T(PIG, 1, -.4), T(PIG_BODY + circ(14, 5.5, 2), 1, -.4)  # centre it
+# Savings: a jar with a lid and a dollar sign.
+JAR_LID = rr(7, 3.5, 10, 2.75, 1)
+JAR = ('M8.5 6.25v1.5c-2 .8-3 2.3-3 4.25v6.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V12c0-1.95-1-3.45-3-4.25v-1.5')
+SAVINGS_F = JAR_LID + JAR + 'Z'
+SAVINGS = JAR_LID + JAR + dollar(12, 14.5, 6.29)
 
 # Loan: an open hand held out under a coin.
-COIN_L = circ(14, 7.5, 4) + dollar(14, 7.5, 3.45)
-HAND = ('M3.5 14.5h3l3.75-.25h2.75a1.5 1.5 0 0 1 0 3H9.5'
-        'M3.5 20h9.25l6.65-4.6a1.55 1.55 0 0 0-1.8-2.5L13.5 15.75')
+L_C, L_R = (12.75, 7.5), 4.5
+CUFF = rr(3.5, 13.25, 2.5, 7.25, 1)
+COIN_L = circ(*L_C, L_R) + dollar(*L_C, 4.5)
+HAND = (CUFF + 'M6 14.25h5.25a1.4 1.4 0 0 1 0 2.8H9'
+        + 'M6 19.5h7.5a3 3 0 0 0 2-.8l4.25-4a1.6 1.6 0 0 0-2.2-2.3l-2.1 1.9')
 LOAN = HAND + COIN_L
-LOAN_F = circ(14, 7.5, 4)
+LOAN_F = circ(*L_C, L_R) + CUFF
 
 # Paycheck: a cheque with a dollar sign, the amount line and a signature line.
 CHECK_F = rr(3.5, 5.5, 17, 13, 2)
 PAYCHECK = CHECK_F + dollar(8, 12, 7) + 'M12 9.75h5.5M12 14.5h5.5'
 
 # Statement: a page with a dollar sign and lines of amounts.
-STATEMENT = PAGE_S + dollar(8.75, 8.75, 4.5) + 'M8 13.5h7.5M8 17h7.5'
+STATEMENT = PAGE_S + dollar(8.75, 9, 6.29) + 'M8 15h7.5M8 17.75h7.5'  # full-size dollar sign, as in bank
 
 # Money transfer: a coin with a dollar sign and an arrow sending it on.
 MT_C, MT_R = (8.75, 12), 5.25
@@ -113,12 +112,12 @@ SPARKS = spark(17.75, 5.75, 2.5) + spark(20, 11, 1.25)
 PERSONAL_CARE = HAND_O + SPARKS
 PC_F = C(F('stop-hand'), .74, -2.25, 2.4)
 
-# Net worth: a balance whose post is the dollar sign's stem.
-PANS = 'M3.5 12.75a2.25 2.25 0 0 0 4.5 0M16 12.75a2.25 2.25 0 0 0 4.5 0'  # open bowls: the strings meet the rims
-NW = ('M12 4.25v15.25M8.5 19.5h7M4 6.25h16'
-      'M5.75 6.25 3.5 12.75M5.75 6.25 8 12.75M18.25 6.25 16 12.75M18.25 6.25l2.25 6.5'
-      + PANS + dollar(12, 12.75, 5, stems=False))
-NW_F = PANS.replace('0 0 4.5 0', '0 0 4.5 0Z')
+# Net worth: a balance whose post runs through a large dollar sign.
+PANS = 'M3.5 12.5a2 2 0 0 0 4 0M16.5 12.5a2 2 0 0 0 4 0'  # open bowls: the strings meet the rims
+NW = ('M12 4.5V20M8.5 20h7M4 6h16'
+      'M5.5 6l-2 6.5M5.5 6l2 6.5M18.5 6l-2 6.5M18.5 6l2 6.5'
+      + PANS + dollar(12, 13, 7, stems=False))
+NW_F = PANS.replace('0 0 4 0', '0 0 4 0Z')
 
 I = {
     'budget': ('Budget', BUDGET_F, BUDGET),
@@ -126,7 +125,7 @@ I = {
     'recurring-bill': ('Recurring bill', BILL_F, RECURRING_BILL),
     'card-payoff': ('Card payoff', CARD_SM, CARD_PAYOFF),
     'card-over-limit': ('Card over limit', CARD_OL_F, CARD_OVER),
-    'savings': ('Savings', SAVINGS_F, PIG),
+    'savings': ('Savings', SAVINGS_F, SAVINGS),
     'loan': ('Loan', LOAN_F, LOAN),
     'paycheck': ('Paycheck', CHECK_F, PAYCHECK),
     'statement': ('Statement', PAGE, STATEMENT),
