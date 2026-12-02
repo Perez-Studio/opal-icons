@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- Template for docs/browser.html. Edit this file, then run python3 -I tools/build_packages.py, which fills in DATA. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opal Icons Browser</title>
+<style>
+:root {
+  --bg: #f4f4f6; --panel: #ffffff; --tile: #ffffff; --tile-hover: #eef4fa; --tx: #1d1d1f; --tx2: #55555c; --tx3: #707078;
+  --hair: rgba(0,0,0,.1); --accent: #0075ba; --accent-tint: #e1f0fb; --mark: #fff0b3; --draft: #8a5a00; --draft-tint: #fbefd6;
+  --mock: #7a3db8; --mock-tint: #efe4fa; --code: #f1f1f4;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --size: 28px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161618; --panel: #1f1f22; --tile: #26262a; --tile-hover: #2d3540; --tx: #f2f2f4; --tx2: #b4b4bb; --tx3: #9a9aa2;
+  --hair: rgba(255,255,255,.1); --accent: #4bb0ea; --accent-tint: #13324a; --mark: #5a4a10; --draft: #f0c070; --draft-tint: #3a2c10;
+  --mock: #c9a2f0; --mock-tint: #34234a; --code: #18181b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161618; --panel: #1f1f22; --tile: #26262a; --tile-hover: #2d3540; --tx: #f2f2f4; --tx2: #b4b4bb; --tx3: #9a9aa2;
+  --hair: rgba(255,255,255,.1); --accent: #4bb0ea; --accent-tint: #13324a; --mark: #5a4a10; --draft: #f0c070; --draft-tint: #3a2c10;
+  --mock: #c9a2f0; --mock-tint: #34234a; --code: #18181b; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { margin: 0 }
+body { background: var(--bg); color: var(--tx); font: 14px/1.45 var(--sans); }
+button, input { font: inherit; color: inherit }
+.page { max-width: 1280px; margin: 0 auto; padding: 28px 16px 120px }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px }
+h1 { margin: 0; font-size: 24px; letter-spacing: -.02em }
+.sub { color: var(--tx2) }
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px);
+  padding: 10px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; border-bottom: 1px solid var(--hair) }
+.search { flex: 1 1 280px; position: relative }
+.search input { width: 100%; padding: 9px 12px 9px 34px; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel); outline: none }
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint) }
+.search svg { position: absolute; left: 10px; top: 50%; translate: 0 -50%; color: var(--tx3) }
+.search kbd { position: absolute; right: 10px; top: 50%; translate: 0 -50%; font: 11px var(--mono); color: var(--tx3); border: 1px solid var(--hair); border-radius: 4px; padding: 1px 5px }
+.ctl { display: flex; white-space: nowrap; align-items: center; gap: 8px; color: var(--tx3); font-size: 12px }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--hair); border-radius: 9px; padding: 2px; flex-wrap: wrap }
+.seg button { border: 0; background: none; padding: 5px 10px; border-radius: 7px; cursor: pointer; color: var(--tx2); font-size: 13px }
+.seg button[aria-pressed="true"] { background: var(--accent-tint); color: var(--accent); font-weight: 600 }
+.seg button:focus-visible, .tile:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.meta { display: flex; gap: 12px; align-items: center; color: var(--tx3); font-size: 12px; margin: 14px 0 4px }
+.meta .btn { margin-left: auto }
+.btn { border: 1px solid var(--hair); background: var(--panel); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 12px; color: var(--tx2) }
+.btn:hover { color: var(--tx) }
+details.sec { margin-top: 18px }
+summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 6px 0 }
+summary::-webkit-details-marker { display: none }
+summary h2 { margin: 0; font-size: 16px }
+summary .n { color: var(--tx3); font-size: 12px; font-variant-numeric: tabular-nums }
+summary .chev { width: 10px; color: var(--tx3); transition: rotate .15s }
+details[open] > summary .chev { rotate: 90deg }
+.blurb { margin: 0 0 10px 20px; color: var(--tx2); max-width: 80ch; font-size: 13px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--size) + 84px), 1fr)); gap: 8px; margin-left: 20px }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 10px; background: var(--tile);
+  border: 1px solid var(--hair); border-radius: 10px; cursor: pointer; min-width: 0 }
+.tile:hover { background: var(--tile-hover) }
+.tile[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint) }
+.tile svg { width: var(--size); height: var(--size) }
+.tile .nm { font: 11px var(--mono); color: var(--tx2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.tile .al { font-size: 10px; color: var(--tx3); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: -6px }
+.tile .dot { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50% }
+.dot.draft { background: var(--draft) } .dot.mockup { background: var(--mock) }
+mark { background: var(--mark); color: inherit; border-radius: 2px }
+.empty { padding: 60px 0; text-align: center; color: var(--tx3) }
+.legend { display: flex; gap: 12px; align-items: center }
+.legend i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; vertical-align: middle }
+/* detail sheet */
+.sheet { position: fixed; left: 50%; bottom: 16px; translate: -50% 0; width: min(760px, calc(100% - 32px)); z-index: 10; background: var(--panel);
+  border: 1px solid var(--hair); border-radius: 14px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); padding: 16px; display: grid;
+  grid-template-columns: auto 1fr; gap: 16px }
+.big { width: 120px; padding: 14px 0 10px; border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 12px; align-self: start }
+.big > svg { width: 64px; height: 64px }
+.small-row { display: flex; justify-content: center; gap: 10px; align-items: end }
+.small-row svg { width: 16px; height: 16px } .small-row svg + svg { width: 20px; height: 20px } .small-row svg + svg + svg { width: 24px; height: 24px }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 6px }
+.info h3 { margin: 0; font-size: 17px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+.info h3 code { font: 13px var(--mono); color: var(--tx2) }
+.pill { font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--accent-tint); color: var(--accent) }
+.pill.draft { background: var(--draft-tint); color: var(--draft) } .pill.mockup { background: var(--mock-tint); color: var(--mock) }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px }
+dt { color: var(--tx3) } dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
+dd code { font: 12px var(--mono) }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px }
+.x { position: absolute; top: 8px; right: 8px; border: 0; background: none; cursor: pointer; color: var(--tx3); font-size: 18px; line-height: 1; padding: 4px 8px }
+.toast { position: fixed; top: 16px; left: 50%; translate: -50% 0; background: var(--tx); color: var(--bg); padding: 6px 14px; border-radius: 8px; font-size: 13px; z-index: 20 }
+@media (max-width: 560px) {
+  .sheet { grid-template-columns: 1fr } .big { width: 100% }
+  .grid, .blurb { margin-left: 0 }
+  .search kbd { display: none }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Opal Icons</h1>
+    <span class="sub" id="sub"></span>
+  </header>
+  <div class="bar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      <input id="q" type="search" placeholder="Search names, labels, aliases, SF Symbols, notes" aria-label="Search icons" autocomplete="off" spellcheck="false">
+      <kbd id="kbd">/</kbd>
+    </label>
+    <div class="ctl">Group by <div class="seg" id="group" role="group" aria-label="Group by"></div></div>
+    <div class="ctl">Size <div class="seg" id="size" role="group" aria-label="Icon size"></div></div>
+  </div>
+  <div class="meta">
+    <span id="count"></span>
+    <span class="legend"><span><i style="background:var(--draft)"></i>draft</span><span><i style="background:var(--mock)"></i>mockup</span></span>
+    <button type="button" class="btn" id="toggleAll">Collapse all</button>
+  </div>
+  <main id="out"></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="Icon details">
+  <div class="big" id="big"></div>
+  <div class="info" id="info"></div>
+  <button type="button" class="x" id="close" aria-label="Close">×</button>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const DATA = /*DATA*/null;
+const { icons: ICONS, groups: GROUPS, style: ST } = DATA;
+const BY = Object.fromEntries(ICONS.map(i => [i.n, i]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const svg = i => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${i.f ? `<path d="${i.f}" fill="currentColor" fill-opacity="${ST.fo}"/>` : ''}<path d="${i.d}" stroke="currentColor" stroke-width="${ST.sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgFile = i => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">${i.f ? `<path d="${i.f}" fill="currentColor" fill-opacity="${ST.fo}"/>` : ''}<path d="${i.d}" stroke="currentColor" stroke-width="${ST.sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Group keys: each returns a list of group ids an icon belongs to; GROUPS[key] gives order, titles and blurbs.
+const MODES = [
+  ['batch', 'Batch', i => [i.b]],
+  ['category', 'Category', i => [i.c]],
+  ['product', 'Product', i => i.p],
+  ['status', 'Status', i => [i.s]],
+  ['none', 'None', () => ['all']],
+];
+const SIZES = [['20', 'S'], ['28', 'M'], ['40', 'L']];
+const state = { q: '', group: 'batch', size: '28', open: null };
+try { Object.assign(state, JSON.parse(localStorage.getItem('opal-browser') || '{}'), { q: '', open: null }); } catch (e) {}
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('q')) state.q = h.get('q');
+if (MODES.some(m => m[0] === h.get('group'))) state.group = h.get('group');
+if (BY[h.get('icon')]) state.open = h.get('icon');
+
+function save() {
+  try { localStorage.setItem('opal-browser', JSON.stringify({ group: state.group, size: state.size })); } catch (e) {}
+  const p = new URLSearchParams();
+  if (state.group !== 'batch') p.set('group', state.group);
+  if (state.q) p.set('q', state.q);
+  if (state.open) p.set('icon', state.open);
+  history.replaceState(null, '', p.toString() ? '#' + p : location.pathname + location.search);
+}
+
+function seg(el, opts, key) {
+  el.innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${state[key] === v}">${t}</button>`).join('');
+  el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state[key] = b.dataset.v; seg(el, opts, key); render(); save();
+  };
+}
+
+// Search: every word must match somewhere. Fields are weighted so name hits sort first.
+function hay(i) {
+  return i._h ??= [i.n, i.l, ...i.a, i.sf, i.fam, i.w, i.bt, i.c, ...i.p, i.s].filter(Boolean).join(' \u0001 ').toLowerCase();
+}
+function matches(i, words) {
+  return words.every(w => hay(i).includes(w));
+}
+function score(i, q) {
+  if (i.n === q) return 0;
+  if (i.n.startsWith(q)) return 1;
+  if (i.n.includes(q) || i.l.toLowerCase().includes(q)) return 2;
+  if (i.a.some(a => a.includes(q))) return 3;
+  return 4;
+}
+function hl(text, words) {
+  let s = esc(text);
+  if (!words.length) return s;
+  const re = new RegExp('(' + words.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  return s.replace(re, '<mark>$1</mark>');
+}
+
+function render() {
+  document.documentElement.style.setProperty('--size', state.size + 'px');
+  const q = state.q.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  let list = words.length ? ICONS.filter(i => matches(i, words)) : ICONS;
+  if (words.length) list = list.map((i, k) => [score(i, q), k, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  const [key, , keys] = MODES.find(m => m[0] === state.group);
+  const meta = GROUPS[key] || [{ id: 'all', title: 'All icons' }];
+  const buckets = new Map(meta.map(g => [g.id, []]));
+  for (const i of list) for (const g of keys(i)) { if (!buckets.has(g)) buckets.set(g, []); buckets.get(g).push(i); }
+  const info = Object.fromEntries(meta.map(g => [g.id, g]));
+  let html = '';
+  for (const [id, items] of buckets) {
+    if (!items.length) continue;
+    const g = info[id] || { title: id };
+    html += `<details class="sec" open data-id="${esc(id)}"><summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${esc(g.title)}</h2><span class="n">${items.length}</span></summary>`
+      + (g.blurb && !words.length ? `<p class="blurb">${esc(g.blurb)}</p>` : '')
+      + '<div class="grid">' + items.map(i => {
+        const alias = words.length && !matches({ ...i, a: [], _h: undefined }, words) ? i.a.find(a => words.some(w => a.includes(w))) : null;
+        return `<button type="button" class="tile" data-n="${i.n}" title="${esc(i.l)}" aria-label="${esc(i.l)}"${state.open === i.n ? ' aria-current="true"' : ''}>`
+          + (i.s !== 'set' ? `<span class="dot ${i.s}"></span>` : '') + svg(i)
+          + `<span class="nm">${hl(i.n, words)}</span>` + (alias ? `<span class="al">alias ${hl(alias, words)}</span>` : '') + '</button>';
+      }).join('') + '</div></details>';
+  }
+  $('out').innerHTML = html || `<div class="empty">No icons match “${esc(state.q)}”.</div>`;
+  const n = new Set(list.map(i => i.n)).size;
+  $('count').textContent = words.length ? `${n} of ${ICONS.length} icons match` : `${ICONS.length} icons`;
+  $('toggleAll').textContent = 'Collapse all';
+  $('toggleAll').hidden = state.group === 'none';
+}
+
+function show(name) {
+  const i = BY[name];
+  state.open = i ? name : null;
+  document.querySelectorAll('.tile[aria-current]').forEach(t => t.removeAttribute('aria-current'));
+  if (!i) { $('sheet').hidden = true; save(); return; }
+  document.querySelectorAll(`.tile[data-n="${name}"]`).forEach(t => t.setAttribute('aria-current', 'true'));
+  $('big').innerHTML = svg(i) + `<div class="small-row">${svg(i)}${svg(i)}${svg(i)}</div>`;
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  $('info').innerHTML = `<h3>${esc(i.l)} <code>${i.n}</code> <span class="pill ${i.s}">${i.s}</span></h3><dl>`
+    + row('Batch', esc(i.bt)) + row('Category', esc(i.c)) + row('Product', esc(i.p.join(', ')))
+    + row('SF Symbol', i.sf ? `<code>${esc(i.sf)}</code>` : '') + row('Why', esc(i.w)) + row('Notes', esc(i.note))
+    + row('Aliases', i.a.map(a => `<code>${esc(a)}</code>`).join(', ')) + '</dl>'
+    + `<div class="acts"><button class="btn" data-copy="name">Copy name</button><button class="btn" data-copy="svg">Copy SVG</button>`
+    + `<button class="btn" data-copy="react">Copy React</button><button class="btn" data-copy="swift">Copy Swift</button>`
+    + `<button class="btn" data-copy="link">Copy link</button></div>`;
+  $('sheet').hidden = false;
+  save();
+}
+
+function toast(t) {
+  const el = $('toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1200);
+}
+async function copy(text, what) {
+  try { await navigator.clipboard.writeText(text); toast(`Copied ${what}`); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); toast(`Copied ${what}`); } catch (e2) { toast('Copy failed'); }
+    ta.remove();
+  }
+}
+
+$('out').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) show(t.dataset.n); });
+$('info').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const i = BY[state.open], k = b.dataset.copy;
+  ({
+    name: () => copy(i.n, 'name'),
+    svg: () => copy(svgFile(i), 'SVG'),
+    react: () => copy(`<${i.r} />`, 'React'),
+    swift: () => copy(`Image(opal: .${i.sw})`, 'Swift'),
+    link: () => copy(location.href, 'link'),
+  })[k]();
+});
+$('close').onclick = () => show(null);
+$('toggleAll').onclick = () => {
+  const secs = [...document.querySelectorAll('details.sec')];
+  const close = secs.some(d => d.open);
+  secs.forEach(d => d.open = !close);
+  $('toggleAll').textContent = close ? 'Expand all' : 'Collapse all';
+};
+let timer;
+$('q').value = state.q;
+$('q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value; render(); save(); }, 80); });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); $('q').select(); }
+  else if (e.key === 'Escape') {
+    if (!$('sheet').hidden) show(null);
+    else if (document.activeElement === $('q') && $('q').value) { $('q').value = ''; state.q = ''; render(); save(); }
+  }
+});
+$('q').addEventListener('focus', () => $('kbd').hidden = true);
+$('q').addEventListener('blur', () => $('kbd').hidden = false);
+
+const counts = ICONS.reduce((c, i) => (c[i.s] = (c[i.s] || 0) + 1, c), {});
+$('sub').textContent = `${ICONS.length} icons · ${counts.set || 0} reviewed · ${counts.draft || 0} drafts · ${counts.mockup || 0} from mockups · version ${DATA.version}`;
+seg($('group'), MODES.map(m => [m[0], m[1]]), 'group');
+seg($('size'), SIZES, 'size');
+render();
+if (state.open) show(state.open);
+</script>
+</body>
+</html>
