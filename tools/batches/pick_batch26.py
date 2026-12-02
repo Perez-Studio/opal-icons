@@ -1,7 +1,7 @@
 """Batch 26 picks: Hacienda money icons, from issue #25.
 
 Hacienda (the household budget tool) draws its icons from Opal. Eleven of its uses have only a stand-in today, and the
-issue adds `net-worth` as a nice-to-have. Four of the twelve match an SF Symbols family; the rest are custom
+issue adds `net-worth` as a nice-to-have. Three of the twelve match an SF Symbols family; the rest are custom
 (`sfFamily: null`).
 
 Records the picks as `batch26` in icons.json, sets batch/batchName (and the CSV's product and why) on the four
@@ -26,8 +26,7 @@ SF_PAGE = os.path.join(TOOLS, 'pages', 'sf-symbols.html')
 
 # (name, sfFamily, sf, product, why). Each replaces the stand-in named in issue #25.
 PICKS = [
-    ('budget', 'dollarsign.gauge.chart.lefthalf.righthalf', 'dollarsign.gauge.chart.lefthalf.righthalf', 'Hacienda',
-     'Budget tab (stand-in: adjust)'),
+    ('budget', None, None, 'Hacienda', 'Budget tab (stand-in: adjust)'),  # an envelope, so not the dollar gauge
     ('cash-flow', None, None, 'Hacienda', 'Money in and out over a month (stand-in: swap)'),
     ('recurring-bill', None, None, 'Hacienda', 'Recurring bills tab and checklist (stand-in: done-list)'),
     ('card-payoff', 'creditcard.arrow.trianglehead.2.clockwise.rotate.90',

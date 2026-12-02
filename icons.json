@@ -13932,8 +13932,8 @@
   "batch26": [
     {
       "name": "budget",
-      "sfFamily": "dollarsign.gauge.chart.lefthalf.righthalf",
-      "sf": "dollarsign.gauge.chart.lefthalf.righthalf",
+      "sfFamily": null,
+      "sf": null,
       "product": "Hacienda",
       "why": "Budget tab (stand-in: adjust)"
     },

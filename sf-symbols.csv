@@ -1291,7 +1291,7 @@ dollarsign.arrow.circlepath,covered,4,recurring-donation,Downballot,Monthly dono
 dollarsign.arrow.trianglehead.counterclockwise.rotate.90,todo,,,,,1,2024,arrows commerce,,,dollarsign.arrow.trianglehead.counterclockwise.rotate.90,relevant,Security and status
 dollarsign.bank.building,covered,10,bank,Downballot,Campaign bank account,2,2024,,bank,,dollarsign.bank.building dollarsign.bank.building.fill,,
 dollarsign.building.classical,todo,,,,,2,2026,commerce objectsandtools,,,dollarsign.building.classical dollarsign.building.classical.fill,relevant,"Places, maps and events"
-dollarsign.gauge.chart.lefthalf.righthalf,covered,26,budget,Hacienda,Budget tab (stand-in: adjust),1,2024,commerce home,budget,,dollarsign.gauge.chart.lefthalf.righthalf,,
+dollarsign.gauge.chart.lefthalf.righthalf,todo,,,,,1,2024,commerce home,,,dollarsign.gauge.chart.lefthalf.righthalf,maybe,
 dollarsign.gauge.chart.leftthird.topthird.rightthird,todo,,,,,1,2024,commerce home,,,dollarsign.gauge.chart.leftthird.topthird.rightthird,maybe,
 dollarsign.ring,todo,,,,,2,2024,commerce home,,,dollarsign.ring dollarsign.ring.dashed,relevant,Objects and tools
 dongsign,type,,,,,5,2019,commerce indices,,,dongsign dongsign.circle dongsign.square dongsign.circle.fill dongsign.square.fill,,

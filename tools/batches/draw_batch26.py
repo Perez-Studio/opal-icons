@@ -46,12 +46,13 @@ def arc_arrow(cx, cy, r, a0, a1, head=2.25):
     return arc_seg(cx, cy, r, a0, a1) + arrowhead(pt(cx, cy, r, a1), a1 + 90, head)
 
 
-# Budget: a pie chart in three pieces with a dollar sign in place of its missing slice (performance is a dial with a needle).
-B_C, B_R = (12, 12.25), 7.75
-BUDGET_F = ('M%s %sV%sA%s %s 0 1 0 %s %sZ'
-            % (n(B_C[0]), n(B_C[1]), n(B_C[1] - B_R), n(B_R), n(B_R), n(B_C[0] + B_R), n(B_C[1])))
-BUDGET = (BUDGET_F + ''.join('M%s %sL%s %s' % (*map(n, B_C), *map(n, pt(*B_C, B_R, a))) for a in (90, 180))
-          + dollar(16.5, 7, 6))
+# Budget: envelope budgeting, a bill with a dollar sign tucked into an open envelope (mail has a closed flap).
+ENV_V = 'M3.5 11.5 12 16.5l8.5-5'
+POCKET = 'M3.5 11.5v7a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7'
+BUDGET_BILL = 'M6.5 10.5V5.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v5'
+BUDGET = POCKET + ENV_V + BUDGET_BILL + dollar(12, 8.5, 5.5)
+BUDGET_F = ('M3.5 11.5 12 16.5l8.5-5v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z'
+            'M6.5 13.26V5.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7.76L12 16.5Z')
 
 # Cash flow: money in (up) and money out (down) either side of a dollar sign. swap is two horizontal arrows.
 CASH_FLOW = ('M5.75 19.5V4.5' + arrowhead((5.75, 4.5), -90, 2.75) + 'M18.25 4.5v15' + arrowhead((18.25, 19.5), 90, 2.75)

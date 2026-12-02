@@ -34973,18 +34973,16 @@
   },
   {
    "base": "dollarsign.gauge.chart.lefthalf.righthalf",
-   "status": "covered",
+   "status": "todo",
    "firstRelease": "2024",
    "categories": [
     "commerce",
     "home"
    ],
-   "opalDrawn": [
-    "budget"
-   ],
+   "opalDrawn": [],
    "opalPlanned": [],
-   "batch": 26,
-   "batchName": "budget",
+   "batch": null,
+   "batchName": null,
    "variants": [
     {
      "name": "dollarsign.gauge.chart.lefthalf.righthalf",
@@ -34992,7 +34990,7 @@
      "appleOnly": false
     }
    ],
-   "scope": null,
+   "scope": "maybe",
    "theme": null
   },
   {
