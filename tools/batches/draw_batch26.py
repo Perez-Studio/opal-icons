@@ -46,11 +46,11 @@ def arc_arrow(cx, cy, r, a0, a1, head=2.25):
     return arc_seg(cx, cy, r, a0, a1) + arrowhead(pt(cx, cy, r, a1), a1 + 90, head)
 
 
-# Budget: a pie chart with a dollar sign in place of its missing slice (performance is a dial with a needle).
+# Budget: a pie chart in three pieces with a dollar sign in place of its missing slice (performance is a dial with a needle).
 B_C, B_R = (12, 12.25), 7.75
 BUDGET_F = ('M%s %sV%sA%s %s 0 1 0 %s %sZ'
             % (n(B_C[0]), n(B_C[1]), n(B_C[1] - B_R), n(B_R), n(B_R), n(B_C[0] + B_R), n(B_C[1])))
-BUDGET = (BUDGET_F + 'M%s %sL%s %s' % (*map(n, B_C), *map(n, pt(*B_C, B_R, 135)))
+BUDGET = (BUDGET_F + ''.join('M%s %sL%s %s' % (*map(n, B_C), *map(n, pt(*B_C, B_R, a))) for a in (90, 180))
           + dollar(16.5, 7, 6))
 
 # Cash flow: money in (up) and money out (down) either side of a dollar sign. swap is two horizontal arrows.
@@ -76,7 +76,7 @@ TRI = C(S('alert').split('M12 9.5')[0], .62, TX - 12, TY - 12.05)
 TRI_MARK = f'M{n(TX)} {n(TY - 1.6)}v1.1M{n(TX)} {n(TY + 1.75)}v.01'
 CARD_PTS = [(8.25, 16.5), (3.5, 16.5), (3.5, 3.5), (18.5, 3.5), (18.5, 8.75)]
 CARD_OL = rounded_poly(CARD_PTS, 2)
-CARD_OL_F = CARD_OL + 'L13 9.5Z'
+CARD_OL_F = 'M3.5 7.5V5.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v2Z'  # tint the top band only
 CARD_OVER = CARD_OL + 'M3.5 7.5h15M6.5 12.5h3' + TRI + TRI_MARK
 
 # Savings: a jar with a lid and a dollar sign.
@@ -85,26 +85,25 @@ JAR = ('M8.5 6.25v1.5c-2 .8-3 2.3-3 4.25v6.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V12c0-
 SAVINGS_F = JAR_LID + JAR + 'Z'
 SAVINGS = JAR_LID + JAR + dollar(12, 14.5, 6.29)
 
-# Loan: an open hand held out under a coin.
-L_C, L_R = (12.75, 7.5), 4.5
+# Loan: an open hand held out under a dollar sign.
 CUFF = rr(3.5, 13.25, 2.5, 7.25, 1)
-COIN_L = circ(*L_C, L_R) + dollar(*L_C, 4.5)
 HAND = (CUFF + 'M6 14.25h5.25a1.4 1.4 0 0 1 0 2.8H9'
         + 'M6 19.5h7.5a3 3 0 0 0 2-.8l4.25-4a1.6 1.6 0 0 0-2.2-2.3l-2.1 1.9')
-LOAN = HAND + COIN_L
-LOAN_F = circ(*L_C, L_R) + CUFF
+LOAN = HAND + dollar(12.5, 7.25, 8)
+LOAN_F = CUFF
 
 # Paycheck: a cheque with a dollar sign, the amount line and a signature line.
 CHECK_F = rr(3.5, 5.5, 17, 13, 2)
 PAYCHECK = CHECK_F + dollar(8, 12, 7) + 'M12 9.75h5.5M12 14.5h5.5'
 
 # Statement: a page with a dollar sign and lines of amounts.
-STATEMENT = PAGE_S + dollar(8.75, 9, 6.29) + 'M8 15h7.5M8 17.75h7.5'  # full-size dollar sign, as in bank
+STATEMENT = PAGE_S + dollar(11.75, 13.5, 7.5)  # just the dollar sign: lines filled in at small sizes
 
-# Money transfer: a coin with a dollar sign and an arrow sending it on.
-MT_C, MT_R = (8.75, 12), 5.25
-MONEY_TRANSFER = circ(*MT_C, MT_R) + dollar(*MT_C, 5.6) + 'M16.5 12h4' + arrowhead((20.5, 12), 0, 3)
-MT_F = circ(*MT_C, MT_R)
+# Money transfer: a dollar sign sent over an arc from one side to the other (send is an up arrow in a circle).
+MT_C, MT_R = (11.25, 15), 7.25
+MONEY_TRANSFER = T(arc_seg(*MT_C, MT_R, 180, 360) + arrowhead(pt(*MT_C, MT_R, 360), 90, 2.5)
+                   + dollar(11.25, 15.5, 8), 1, -.15, -1.6)
+MT_F = ''
 
 # Personal care: an open hand with two sparkles.
 HAND_O = C(S('stop-hand'), .74, -2.25, 2.4)
@@ -112,12 +111,11 @@ SPARKS = spark(17.75, 5.75, 2.5) + spark(20, 11, 1.25)
 PERSONAL_CARE = HAND_O + SPARKS
 PC_F = C(F('stop-hand'), .74, -2.25, 2.4)
 
-# Net worth: a balance whose post runs through a large dollar sign.
-PANS = 'M3.5 12.5a2 2 0 0 0 4 0M16.5 12.5a2 2 0 0 0 4 0'  # open bowls: the strings meet the rims
-NW = ('M12 4.5V20M8.5 20h7M4 6h16'
-      'M5.5 6l-2 6.5M5.5 6l2 6.5M18.5 6l-2 6.5M18.5 6l2 6.5'
-      + PANS + dollar(12, 13, 7, stems=False))
-NW_F = PANS.replace('0 0 4 0', '0 0 4 0Z')
+# Net worth: a coin with a dollar sign resting on a stack of coins.
+NW_STACK = rr(4, 13.5, 16, 3.5, 1.75) + rr(4, 17, 16, 3.5, 1.75)
+NW_COIN = circ(12, 8.5, 5)
+NW = NW_STACK + NW_COIN + dollar(12, 8.5, 5.5)
+NW_F = NW_STACK + NW_COIN
 
 I = {
     'budget': ('Budget', BUDGET_F, BUDGET),
