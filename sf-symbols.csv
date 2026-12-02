@@ -1156,9 +1156,9 @@ cpu,covered,,,,,2,2020,objectsandtools,model,,cpu cpu.fill,,
 creditcard,covered,1,payment,Downballot,Donation payments,6,2019,commerce objectsandtools,payment,,creditcard creditcard.fill creditcard.circle creditcard.badge.plus creditcard.circle.fill creditcard.badge.plus.fill,,
 creditcard.and.123,todo,,,,,1,2021,,,,creditcard.and.123,relevant,Objects and tools
 creditcard.and.numbers,todo,,,,,1,2025,commerce,,,creditcard.and.numbers,relevant,Charts and data
-creditcard.arrow.trianglehead.2.clockwise.rotate.90,todo,,,,,1,2025,commerce objectsandtools,,,creditcard.arrow.trianglehead.2.clockwise.rotate.90,relevant,Security and status
+creditcard.arrow.trianglehead.2.clockwise.rotate.90,covered,26,card-payoff,Hacienda,Paying down card debt (stand-in: payment),1,2025,commerce objectsandtools,card-payoff,,creditcard.arrow.trianglehead.2.clockwise.rotate.90,,
 creditcard.rewards,todo,,,,,2,2025,commerce,,,creditcard.rewards creditcard.rewards.fill,relevant,Objects and tools
-creditcard.trianglebadge.exclamationmark,todo,,,,,2,2021,commerce,,,creditcard.trianglebadge.exclamationmark creditcard.trianglebadge.exclamationmark.fill,relevant,Security and status
+creditcard.trianglebadge.exclamationmark,covered,26,card-over-limit,Hacienda,Card at or over its limit (no stand-in),2,2021,commerce,card-over-limit,,creditcard.trianglebadge.exclamationmark creditcard.trianglebadge.exclamationmark.fill,,
 creditcard.viewfinder,covered,9,scan-card,Downballot,Card payments at events,1,2022,objectsandtools,scan-card,,creditcard.viewfinder,,
 cricket.ball,todo,,,,,4,2022,fitness objectsandtools,,,cricket.ball cricket.ball.fill cricket.ball.circle cricket.ball.circle.fill,out,
 crop,covered,5,crop,Shared,Crop images,1,2019,editing objectsandtools,crop,,crop,,
@@ -1291,7 +1291,7 @@ dollarsign.arrow.circlepath,covered,4,recurring-donation,Downballot,Monthly dono
 dollarsign.arrow.trianglehead.counterclockwise.rotate.90,todo,,,,,1,2024,arrows commerce,,,dollarsign.arrow.trianglehead.counterclockwise.rotate.90,relevant,Security and status
 dollarsign.bank.building,covered,10,bank,Downballot,Campaign bank account,2,2024,,bank,,dollarsign.bank.building dollarsign.bank.building.fill,,
 dollarsign.building.classical,todo,,,,,2,2026,commerce objectsandtools,,,dollarsign.building.classical dollarsign.building.classical.fill,relevant,"Places, maps and events"
-dollarsign.gauge.chart.lefthalf.righthalf,todo,,,,,1,2024,commerce home,,,dollarsign.gauge.chart.lefthalf.righthalf,maybe,
+dollarsign.gauge.chart.lefthalf.righthalf,covered,26,budget,Hacienda,Budget tab (stand-in: adjust),1,2024,commerce home,budget,,dollarsign.gauge.chart.lefthalf.righthalf,,
 dollarsign.gauge.chart.leftthird.topthird.rightthird,todo,,,,,1,2024,commerce home,,,dollarsign.gauge.chart.leftthird.topthird.rightthird,maybe,
 dollarsign.ring,todo,,,,,2,2024,commerce home,,,dollarsign.ring dollarsign.ring.dashed,relevant,Objects and tools
 dongsign,type,,,,,5,2019,commerce indices,,,dongsign dongsign.circle dongsign.square dongsign.circle.fill dongsign.square.fill,,
@@ -1902,7 +1902,7 @@ handbag,todo,,,,,4,2022.1,objectsandtools,,,handbag handbag.fill handbag.circle 
 handbag.sensor.tag.radiowaves.left.and.right,todo,,,,,2,2025,devices objectsandtools,,,handbag.sensor.tag.radiowaves.left.and.right handbag.sensor.tag.radiowaves.left.and.right.fill,relevant,People and communication
 hands.and.sparkles,covered,6,thanks,Downballot,Thank-you notes to donors and volunteers,2,2023,human,thanks,,hands.and.sparkles hands.and.sparkles.fill,,
 hands.clap,covered,3,kudos,Shared,Cheer a teammate or volunteer,2,2020,human,kudos,,hands.clap hands.clap.fill,,
-hands.sparkles,todo,,,,,2,2020,,,,hands.sparkles hands.sparkles.fill,relevant,People and communication
+hands.sparkles,covered,26,personal-care,Hacienda,Personal care category (stand-in: sparkles),2,2020,,personal-care,,hands.sparkles hands.sparkles.fill,,
 hanger,covered,12,clothing-drive,Downballot,Clothing drive,1,2023,objectsandtools,clothing-drive,,hanger,,
 hare,covered,2,fast-mode,Admiral,Fast mode toggle,4,2019,accessibility nature,fast-mode,,hare hare.fill hare.circle hare.circle.fill,,
 hat.cap,covered,8,cap,Downballot,Campaign caps and merch,2,2024,objectsandtools,cap,,hat.cap hat.cap.fill,,

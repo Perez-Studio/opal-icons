@@ -8683,6 +8683,126 @@
         "Batch 14"
       ],
       "note": "Batch 14 draft, ready for design review"
+    },
+    {
+      "name": "budget",
+      "label": "Budget",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "cash-flow",
+      "label": "Cash flow",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "recurring-bill",
+      "label": "Recurring bill",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "card-payoff",
+      "label": "Card payoff",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "card-over-limit",
+      "label": "Card over limit",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "savings",
+      "label": "Savings",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "loan",
+      "label": "Loan",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "paycheck",
+      "label": "Paycheck",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "statement",
+      "label": "Statement",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "money-transfer",
+      "label": "Money transfer",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "personal-care",
+      "label": "Personal care",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
+      "name": "net-worth",
+      "label": "Net worth",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
     }
   ],
   "aliases": [
@@ -8843,6 +8963,219 @@
       "icon": "caret-up",
       "usedIn": "Batch 2",
       "verdict": "ok"
+    },
+    {
+      "alias": "logo",
+      "icon": "wallet",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "accounts",
+      "icon": "bank",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "transactions",
+      "icon": "receipt",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "categories",
+      "icon": "tag",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "housing",
+      "icon": "home",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "utilities",
+      "icon": "energy",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "groceries",
+      "icon": "basket",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "dining out",
+      "icon": "food",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "insurance",
+      "icon": "insurance",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "shopping",
+      "icon": "store",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "subscriptions",
+      "icon": "repeat",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "software",
+      "icon": "laptop",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "health",
+      "icon": "public-health",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "kids and baby",
+      "icon": "childcare",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "entertainment",
+      "icon": "film",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "travel",
+      "icon": "travel",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "gift",
+      "icon": "gift",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "fees and interest",
+      "icon": "percent",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "other",
+      "icon": "more",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "close",
+      "icon": "close",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "add",
+      "icon": "add",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "back",
+      "icon": "arrow-left",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "forward",
+      "icon": "arrow-right",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "dashboard",
+      "icon": "performance",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "transportation",
+      "icon": "drive",
+      "usedIn": "Hacienda",
+      "verdict": "ok"
+    },
+    {
+      "alias": "budget tab",
+      "icon": "adjust",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "budget"
+    },
+    {
+      "alias": "cash flow",
+      "icon": "swap",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "cash-flow"
+    },
+    {
+      "alias": "recurring bills",
+      "icon": "done-list",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "recurring-bill"
+    },
+    {
+      "alias": "card payoff",
+      "icon": "payment",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "card-payoff"
+    },
+    {
+      "alias": "savings accounts",
+      "icon": "bank",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "savings"
+    },
+    {
+      "alias": "loans",
+      "icon": "bank",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "loan"
+    },
+    {
+      "alias": "add statements",
+      "icon": "import-file",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "statement"
+    },
+    {
+      "alias": "money transfers",
+      "icon": "send",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "money-transfer"
+    },
+    {
+      "alias": "personal care",
+      "icon": "sparkles",
+      "usedIn": "Hacienda",
+      "verdict": "weak",
+      "replaceWith": "personal-care"
     }
   ],
   "missing": [],
@@ -13594,6 +13927,92 @@
       "sf": "shadow",
       "product": "Shared",
       "why": "Drop shadow"
+    }
+  ],
+  "batch26": [
+    {
+      "name": "budget",
+      "sfFamily": "dollarsign.gauge.chart.lefthalf.righthalf",
+      "sf": "dollarsign.gauge.chart.lefthalf.righthalf",
+      "product": "Hacienda",
+      "why": "Budget tab (stand-in: adjust)"
+    },
+    {
+      "name": "cash-flow",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Money in and out over a month (stand-in: swap)"
+    },
+    {
+      "name": "recurring-bill",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Recurring bills tab and checklist (stand-in: done-list)"
+    },
+    {
+      "name": "card-payoff",
+      "sfFamily": "creditcard.arrow.trianglehead.2.clockwise.rotate.90",
+      "sf": "creditcard.arrow.trianglehead.2.clockwise.rotate.90",
+      "product": "Hacienda",
+      "why": "Paying down card debt (stand-in: payment)"
+    },
+    {
+      "name": "card-over-limit",
+      "sfFamily": "creditcard.trianglebadge.exclamationmark",
+      "sf": "creditcard.trianglebadge.exclamationmark",
+      "product": "Hacienda",
+      "why": "Card at or over its limit (no stand-in)"
+    },
+    {
+      "name": "savings",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Savings accounts (stand-in: bank)"
+    },
+    {
+      "name": "loan",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Loan accounts and loan payments (stand-in: bank)"
+    },
+    {
+      "name": "paycheck",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Income rows and the next paycheck (no stand-in)"
+    },
+    {
+      "name": "statement",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Add statements tab (stand-in: import-file)"
+    },
+    {
+      "name": "money-transfer",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Money transfers category (stand-in: send)"
+    },
+    {
+      "name": "personal-care",
+      "sfFamily": "hands.sparkles",
+      "sf": "hands.sparkles",
+      "product": "Hacienda",
+      "why": "Personal care category (stand-in: sparkles)"
+    },
+    {
+      "name": "net-worth",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Net total on the Accounts tab (no stand-in)"
     }
   ],
   "batch1": [

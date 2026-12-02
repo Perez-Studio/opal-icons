@@ -877,6 +877,18 @@ public extension OpalIcon {
     static let sharedWithYou = OpalIcon(name: "shared-with-you", status: .draft)
     static let mosaic = OpalIcon(name: "mosaic", status: .draft)
     static let shadow = OpalIcon(name: "shadow", status: .draft)
+    static let budget = OpalIcon(name: "budget", status: .draft)
+    static let cashFlow = OpalIcon(name: "cash-flow", status: .draft)
+    static let recurringBill = OpalIcon(name: "recurring-bill", status: .draft)
+    static let cardPayoff = OpalIcon(name: "card-payoff", status: .draft)
+    static let cardOverLimit = OpalIcon(name: "card-over-limit", status: .draft)
+    static let savings = OpalIcon(name: "savings", status: .draft)
+    static let loan = OpalIcon(name: "loan", status: .draft)
+    static let paycheck = OpalIcon(name: "paycheck", status: .draft)
+    static let statement = OpalIcon(name: "statement", status: .draft)
+    static let moneyTransfer = OpalIcon(name: "money-transfer", status: .draft)
+    static let personalCare = OpalIcon(name: "personal-care", status: .draft)
+    static let netWorth = OpalIcon(name: "net-worth", status: .draft)
 
     /// Every icon in the set, in catalogue order.
     static let all: [OpalIcon] = [
@@ -1755,5 +1767,17 @@ public extension OpalIcon {
         sharedWithYou,
         mosaic,
         shadow,
+        budget,
+        cashFlow,
+        recurringBill,
+        cardPayoff,
+        cardOverLimit,
+        savings,
+        loan,
+        paycheck,
+        statement,
+        moneyTransfer,
+        personalCare,
+        netWorth,
     ]
 }

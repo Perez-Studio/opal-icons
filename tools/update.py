@@ -94,15 +94,16 @@ def drawn(k, blurb):
     # Opal Icons page: data, section and category lists
     opal = DATA_RE.sub(lambda m: 'const DATA = ' + dumps(page_data(icons)) + ';', opal, count=1)
     if f'id="s-{cat}"' not in opal:
-        prev = f'batch{k - 1}'
+        # After the highest batch section below this one (batches can land out of order)
+        prev = 'batch%d' % max(int(b) for b in re.findall(r'id="s-batch(\d+)"', opal) if int(b) < k)
         m = re.search(r'^.*id="s-%s".*$' % prev, opal, re.M)
         sec = (f'  <details class="sec" id="s-{cat}" data-key="{cat}" open><summary class="sec-head"><span class="chev" aria-hidden="true"></span>'
                f'<h2 id="h-{cat}">Batch {k} drafts <span class="cnt" id="c-{cat}"></span></h2><p>{blurb}</p></summary>'
                f'<div class="grid" id="g-{cat}"></div></details>')
         opal = opal[:m.end()] + '\n' + sec + opal[m.end():]
-        n_lists = opal.count(f"'{prev}']")
+        n_lists = opal.count(f"'{prev}'")
         assert n_lists == 2, n_lists
-        opal = opal.replace(f"'{prev}']", f"'{prev}', '{cat}']")
+        opal = opal.replace(f"'{prev}'", f"'{prev}', '{cat}'")
     open(OPAL_PAGE, 'w').write(opal)
 
     # SF Symbols page: rows, drawings and the batch tile
