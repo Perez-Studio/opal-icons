@@ -26,7 +26,7 @@ SF_PAGE = os.path.join(TOOLS, 'pages', 'sf-symbols.html')
 
 # (name, sfFamily, sf, product, why). Each replaces the stand-in named in issue #25.
 PICKS = [
-    ('budget', None, None, 'Hacienda', 'Budget tab (stand-in: adjust)'),  # an envelope, so not the dollar gauge
+    ('budget', None, None, 'Hacienda', 'Budget tab (stand-in: adjust)'),  # a calculator, so not the dollar gauge
     ('cash-flow', None, None, 'Hacienda', 'Money in and out over a month (stand-in: swap)'),
     ('recurring-bill', None, None, 'Hacienda', 'Recurring bills tab and checklist (stand-in: done-list)'),
     ('card-payoff', 'creditcard.arrow.trianglehead.2.clockwise.rotate.90',

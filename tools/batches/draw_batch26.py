@@ -46,13 +46,10 @@ def arc_arrow(cx, cy, r, a0, a1, head=2.25):
     return arc_seg(cx, cy, r, a0, a1) + arrowhead(pt(cx, cy, r, a1), a1 + 90, head)
 
 
-# Budget: envelope budgeting, a bill with a dollar sign tucked into an open envelope (mail has a closed flap).
-ENV_V = 'M3.5 11.5 12 16.5l8.5-5'
-POCKET = 'M3.5 11.5v7a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7'
-BUDGET_BILL = 'M6.5 10.5V5.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v5'
-BUDGET = POCKET + ENV_V + BUDGET_BILL + dollar(12, 8.5, 5.5)
-BUDGET_F = ('M3.5 11.5 12 16.5l8.5-5v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z'
-            'M6.5 13.26V5.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7.76L12 16.5Z')
+# Budget: a calculator with a display and keys, for planning what to spend. Opal has no calculator yet.
+BUDGET_F = rr(4.5, 3.5, 15, 17, 2.5)
+BUDGET = (BUDGET_F + rr(7.5, 6, 9, 5, 1.25)
+          + ''.join(f'M{x} {y}v.01' for y in (14.25, 17.5) for x in (8.5, 12, 15.5)))
 
 # Cash flow: money in (up) and money out (down) either side of a dollar sign. swap is two horizontal arrows.
 CASH_FLOW = ('M5.75 19.5V4.5' + arrowhead((5.75, 4.5), -90, 2.75) + 'M18.25 4.5v15' + arrowhead((18.25, 19.5), 90, 2.75)
