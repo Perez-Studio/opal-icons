@@ -46,10 +46,15 @@ def arc_arrow(cx, cy, r, a0, a1, head=2.25):
     return arc_seg(cx, cy, r, a0, a1) + arrowhead(pt(cx, cy, r, a1), a1 + 90, head)
 
 
-# Budget: a calculator with a display and keys, for planning what to spend. Opal has no calculator yet.
-BUDGET_F = rr(4.5, 3.5, 15, 17, 2.5)
-BUDGET = (BUDGET_F + rr(7.5, 6, 9, 5, 1.25)
-          + ''.join(f'M{x} {y}v.01' for y in (14.25, 17.5) for x in (8.5, 12, 15.5)))
+# Budget: a donut chart in three pieces around a dollar sign, money split across categories.
+BUDGET_F = circ(12, 12, 8.25)
+BUDGET = (''.join(arc_seg(12, 12, 8.25, a + 10, b - 10) for a, b in ((-90, 60), (60, 165), (165, 270)))
+          + dollar(12, 12, 8.5))
+
+# Calculator: a body with a display and two rows of keys. Opal had none; drawn alongside budget.
+CALC_F = rr(4.5, 3.5, 15, 17, 2.5)
+CALCULATOR = (CALC_F + rr(7.5, 6, 9, 5, 1.25)
+              + ''.join(f'M{x} {y}v.01' for y in (14.25, 17.5) for x in (8.5, 12, 15.5)))
 
 # Cash flow: money in (up) and money out (down) either side of a dollar sign. swap is two horizontal arrows.
 CASH_FLOW = ('M5.75 19.5V4.5' + arrowhead((5.75, 4.5), -90, 2.75) + 'M18.25 4.5v15' + arrowhead((18.25, 19.5), 90, 2.75)
@@ -117,6 +122,7 @@ NW_F = NW_STACK + NW_COIN
 
 I = {
     'budget': ('Budget', BUDGET_F, BUDGET),
+    'calculator': ('Calculator', CALC_F, CALCULATOR),
     'cash-flow': ('Cash flow', '', CASH_FLOW),
     'recurring-bill': ('Recurring bill', BILL_F, RECURRING_BILL),
     'card-payoff': ('Card payoff', CARD_SM, CARD_PAYOFF),

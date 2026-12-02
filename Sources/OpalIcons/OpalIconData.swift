@@ -878,6 +878,7 @@ public extension OpalIcon {
     static let mosaic = OpalIcon(name: "mosaic", status: .draft)
     static let shadow = OpalIcon(name: "shadow", status: .draft)
     static let budget = OpalIcon(name: "budget", status: .draft)
+    static let calculator = OpalIcon(name: "calculator", status: .draft)
     static let cashFlow = OpalIcon(name: "cash-flow", status: .draft)
     static let recurringBill = OpalIcon(name: "recurring-bill", status: .draft)
     static let cardPayoff = OpalIcon(name: "card-payoff", status: .draft)
@@ -1768,6 +1769,7 @@ public extension OpalIcon {
         mosaic,
         shadow,
         budget,
+        calculator,
         cashFlow,
         recurringBill,
         cardPayoff,

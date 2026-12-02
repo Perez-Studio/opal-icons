@@ -876,6 +876,7 @@ export declare const sharedWithYouIcon: OpalIconData;
 export declare const mosaicIcon: OpalIconData;
 export declare const shadowIcon: OpalIconData;
 export declare const budgetIcon: OpalIconData;
+export declare const calculatorIcon: OpalIconData;
 export declare const cashFlowIcon: OpalIconData;
 export declare const recurringBillIcon: OpalIconData;
 export declare const cardPayoffIcon: OpalIconData;

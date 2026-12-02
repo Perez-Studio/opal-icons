@@ -875,6 +875,7 @@ export { default as sharedWithYouIcon } from './icons/shared-with-you.js';
 export { default as mosaicIcon } from './icons/mosaic.js';
 export { default as shadowIcon } from './icons/shadow.js';
 export { default as budgetIcon } from './icons/budget.js';
+export { default as calculatorIcon } from './icons/calculator.js';
 export { default as cashFlowIcon } from './icons/cash-flow.js';
 export { default as recurringBillIcon } from './icons/recurring-bill.js';
 export { default as cardPayoffIcon } from './icons/card-payoff.js';

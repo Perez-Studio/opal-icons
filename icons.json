@@ -8695,6 +8695,16 @@
       "note": "Batch 26 draft, ready for design review"
     },
     {
+      "name": "calculator",
+      "label": "Calculator",
+      "category": "batch26",
+      "status": "draft",
+      "sources": [
+        "Batch 26"
+      ],
+      "note": "Batch 26 draft, ready for design review"
+    },
+    {
       "name": "cash-flow",
       "label": "Cash flow",
       "category": "batch26",
@@ -13936,6 +13946,13 @@
       "sf": null,
       "product": "Hacienda",
       "why": "Budget tab (stand-in: adjust)"
+    },
+    {
+      "name": "calculator",
+      "sfFamily": null,
+      "sf": null,
+      "product": "Hacienda",
+      "why": "Planning amounts; drawn as a second budget idea"
     },
     {
       "name": "cash-flow",

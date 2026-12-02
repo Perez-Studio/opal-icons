@@ -877,6 +877,7 @@ export const iconMeta = {
   "mosaic": { label: "Mosaic", status: "draft", component: "MosaicIcon" },
   "shadow": { label: "Shadow", status: "draft", component: "ShadowIcon" },
   "budget": { label: "Budget", status: "draft", component: "BudgetIcon" },
+  "calculator": { label: "Calculator", status: "draft", component: "CalculatorIcon" },
   "cash-flow": { label: "Cash flow", status: "draft", component: "CashFlowIcon" },
   "recurring-bill": { label: "Recurring bill", status: "draft", component: "RecurringBillIcon" },
   "card-payoff": { label: "Card payoff", status: "draft", component: "CardPayoffIcon" },
