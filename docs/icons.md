@@ -316,7 +316,7 @@ Screens, locks, drives and writing in Admiral, weather, transport, safety and ev
 <a id="batch26"></a>
 ## Batch 26 drafts
 
-Money icons for Hacienda, the household budget tool: budget, cash flow, bills, card payoff and limits, savings, loans, paychecks, statements, transfers, personal care and net worth. These need a design review before they join the set.
+Money icons for Hacienda, the household budget tool: budget, calculator, cash flow, bills, card payoff and limits, savings, loans, paychecks, statements, transfers, personal care and net worth. These need a design review before they join the set.
 
 <table>
 <tr><td align="center" width="120"><a href="../svg/budget.svg"><img src="previews/budget.svg" width="32" height="32" alt="Budget"></a><br><sub><code>budget</code></sub></td><td align="center" width="120"><a href="../svg/calculator.svg"><img src="previews/calculator.svg" width="32" height="32" alt="Calculator"></a><br><sub><code>calculator</code></sub></td><td align="center" width="120"><a href="../svg/cash-flow.svg"><img src="previews/cash-flow.svg" width="32" height="32" alt="Cash flow"></a><br><sub><code>cash-flow</code></sub></td><td align="center" width="120"><a href="../svg/recurring-bill.svg"><img src="previews/recurring-bill.svg" width="32" height="32" alt="Recurring bill"></a><br><sub><code>recurring-bill</code></sub></td><td align="center" width="120"><a href="../svg/card-payoff.svg"><img src="previews/card-payoff.svg" width="32" height="32" alt="Card payoff"></a><br><sub><code>card-payoff</code></sub></td><td align="center" width="120"><a href="../svg/card-over-limit.svg"><img src="previews/card-over-limit.svg" width="32" height="32" alt="Card over limit"></a><br><sub><code>card-over-limit</code></sub></td></tr>
