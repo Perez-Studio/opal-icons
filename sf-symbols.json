@@ -31352,16 +31352,18 @@
   },
   {
    "base": "creditcard.arrow.trianglehead.2.clockwise.rotate.90",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [
     "commerce",
     "objectsandtools"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "card-payoff"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 26,
+   "batchName": "card-payoff",
    "variants": [
     {
      "name": "creditcard.arrow.trianglehead.2.clockwise.rotate.90",
@@ -31369,8 +31371,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Security and status"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "creditcard.rewards",
@@ -31400,15 +31402,17 @@
   },
   {
    "base": "creditcard.trianglebadge.exclamationmark",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2021",
    "categories": [
     "commerce"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "card-over-limit"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 26,
+   "batchName": "card-over-limit",
    "variants": [
     {
      "name": "creditcard.trianglebadge.exclamationmark",
@@ -31421,8 +31425,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Security and status"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "creditcard.viewfinder",
@@ -51289,13 +51293,15 @@
   },
   {
    "base": "hands.sparkles",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "personal-care"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 26,
+   "batchName": "personal-care",
    "variants": [
     {
      "name": "hands.sparkles",
@@ -51308,8 +51314,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "People and communication"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "hanger",

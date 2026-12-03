@@ -898,5 +898,18 @@ export const iconMeta = {
   "fill-frame": { label: "Fill frame", status: "draft", component: "FillFrameIcon" },
   "rows": { label: "Rows", status: "draft", component: "RowsIcon" },
   "grid-3x2": { label: "Grid 3x2", status: "draft", component: "Grid3x2Icon" },
+  "budget": { label: "Budget", status: "draft", component: "BudgetIcon" },
+  "calculator": { label: "Calculator", status: "draft", component: "CalculatorIcon" },
+  "cash-flow": { label: "Cash flow", status: "draft", component: "CashFlowIcon" },
+  "recurring-bill": { label: "Recurring bill", status: "draft", component: "RecurringBillIcon" },
+  "card-payoff": { label: "Card payoff", status: "draft", component: "CardPayoffIcon" },
+  "card-over-limit": { label: "Card over limit", status: "draft", component: "CardOverLimitIcon" },
+  "savings": { label: "Savings", status: "draft", component: "SavingsIcon" },
+  "loan": { label: "Loan", status: "draft", component: "LoanIcon" },
+  "paycheck": { label: "Paycheck", status: "draft", component: "PaycheckIcon" },
+  "statement": { label: "Statement", status: "draft", component: "StatementIcon" },
+  "money-transfer": { label: "Money transfer", status: "draft", component: "MoneyTransferIcon" },
+  "personal-care": { label: "Personal care", status: "draft", component: "PersonalCareIcon" },
+  "net-worth": { label: "Net worth", status: "draft", component: "NetWorthIcon" },
 } as const;
 export type OpalIconName = keyof typeof iconMeta;

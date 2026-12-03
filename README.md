@@ -1,17 +1,17 @@
 # Opal Icons
 
-The icon set for Admiral and Downballot: a 24 px grid, one 1.6 px rounded line for every icon, and a soft fill at 12% of the line colour.
+The icon set for Admiral, Downballot and Hacienda: a 24 px grid, one 1.6 px rounded line for every icon, and a soft fill at 12% of the line colour.
 
 ## Status
 
 Latest release: **v0.0.1**. See the [release](https://github.com/Perez-Studio/opal-icons/releases/tag/v0.0.1).
 
-- **875 icons:**
+- **888 icons:**
   - 90 reviewed (`set`), from the original Admiral set: 48 concept icons and 42 interface icons.
-  - 776 drafts from batches 1–14, waiting for design review.
+  - 789 drafts from batches 1–14 and 26, waiting for design review.
   - 9 found in mockups and not yet added to the set.
-- **SF Symbols coverage:** of 3,802 families, 854 have an Opal icon and 2,533 are still to draw. 287 are restricted to Apple products and 128 come from type, so neither group gets drawn. Of the 2,533, 548 are relevant to the products ([docs/triage.md](docs/triage.md)).
-- **25 aliases** map names used in the mockups to existing icons. Weak matches are marked for their own icon.
+- **SF Symbols coverage:** of 3,802 families, 857 have an Opal icon and 2,530 are still to draw. 287 are restricted to Apple products and 128 come from type, so neither group gets drawn. Of the 2,530, 545 are relevant to the products ([docs/triage.md](docs/triage.md)).
+- **59 aliases** map names used in the mockups and in Hacienda to existing icons. Weak matches are marked for their own icon.
 
 More detail:
 - [docs/icons.md](docs/icons.md): every icon with a preview, by section.
