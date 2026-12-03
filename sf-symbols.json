@@ -6216,8 +6216,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "app.grid",
@@ -6278,8 +6278,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "app.grid.2x2.bottom",
@@ -7528,8 +7528,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "aqi.high",
@@ -8365,13 +8365,15 @@
   },
   {
    "base": "arrow.down.app.dashed.trianglebadge.exclamationmark",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2023.3",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "install-failed"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "install-failed",
    "variants": [
     {
      "name": "arrow.down.app.dashed.trianglebadge.exclamationmark",
@@ -8379,8 +8381,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "arrow.down.applewatch",
@@ -10749,8 +10751,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "arrow.trianglehead.swap",
@@ -11350,20 +11352,22 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "arrow.up.and.person.rectangle.turn.right",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [
     "human"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "share-contact"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "share-contact",
    "variants": [
     {
      "name": "arrow.up.and.person.rectangle.turn.right",
@@ -11371,8 +11375,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "arrow.up.arrow.down",
@@ -28580,13 +28584,15 @@
   },
   {
    "base": "circle.grid.2x2.topleft.checkmark.filled",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "multiple-choice"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "multiple-choice",
    "variants": [
     {
      "name": "circle.grid.2x2.topleft.checkmark.filled",
@@ -28594,8 +28600,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "circle.grid.3x3",
@@ -32072,13 +32078,15 @@
   },
   {
    "base": "cursor.rays",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2019",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "typing-focus"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "typing-focus",
    "variants": [
     {
      "name": "cursor.rays",
@@ -32086,8 +32094,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "cursorarrow",
@@ -32137,13 +32145,15 @@
   },
   {
    "base": "cursorarrow.and.square.on",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "drag-between"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "drag-between",
    "variants": [
     {
      "name": "cursorarrow.and.square.on.square.dashed",
@@ -32151,8 +32161,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "cursorarrow.click",
@@ -32266,13 +32276,15 @@
   },
   {
    "base": "cursorarrow.resize.north.east.south.east",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2024.3",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "resize-corner"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "resize-corner",
    "variants": [
     {
      "name": "cursorarrow.resize.north.east.south.east",
@@ -32280,8 +32292,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "curtains.closed",
@@ -50903,8 +50915,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "hand.rays",
@@ -56144,18 +56156,20 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "interface.window.on",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2026",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "snap-window"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "snap-window",
    "variants": [
     {
      "name": "interface.window.on.rectangle",
@@ -56168,8 +56182,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "interface.window.stack",
@@ -59108,8 +59122,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "keyboard.interface.window",
@@ -59127,8 +59141,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "keyboard.macwindow",
@@ -59175,8 +59189,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "keyboard.onehanded.right",
@@ -59202,8 +59216,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "kipsign",
@@ -63615,21 +63629,23 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "lock.rectangle.stack",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [
     "objectsandtools",
     "privacyandsecurity"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "private-sessions"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "private-sessions",
    "variants": [
     {
      "name": "lock.rectangle.stack",
@@ -63642,8 +63658,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "lock.rotation",
@@ -63739,8 +63755,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "lock.trianglebadge.exclamationmark",
@@ -64732,8 +64748,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "macwindow.stack",
@@ -65734,13 +65750,15 @@
   },
   {
    "base": "menubar.arrow.down",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "show-toolbar"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "show-toolbar",
    "variants": [
     {
      "name": "menubar.arrow.down.rectangle",
@@ -65748,18 +65766,20 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "menubar.arrow.up",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "hide-toolbar"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "hide-toolbar",
    "variants": [
     {
      "name": "menubar.arrow.up.rectangle",
@@ -65767,8 +65787,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "menubar.dock",
@@ -71275,8 +71295,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "person.2.gobackward",
@@ -71327,13 +71347,15 @@
   },
   {
    "base": "person.2.square.stack",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2019",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "teams"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "teams",
    "variants": [
     {
      "name": "person.2.square.stack",
@@ -71346,8 +71368,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "person.2.wave.2",
@@ -71931,20 +71953,22 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "person.crop.square.filled.and.at",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2021",
    "categories": [
     "human"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "email-contact"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "email-contact",
    "variants": [
     {
      "name": "person.crop.square.filled.and.at.rectangle",
@@ -71957,20 +71981,22 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "person.crop.square.on.square.angled",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2024",
    "categories": [
     "human"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "duplicate-contact"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "duplicate-contact",
    "variants": [
     {
      "name": "person.crop.square.on.square.angled",
@@ -71983,8 +72009,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "person.fill.and.arrow.left.and.arrow.right",
@@ -73846,8 +73872,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "photo.stack",
@@ -74201,13 +74227,15 @@
   },
   {
    "base": "pip.remove",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "close-mini-window"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "close-mini-window",
    "variants": [
     {
      "name": "pip.remove",
@@ -74215,8 +74243,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "pip.swap",
@@ -74241,15 +74269,17 @@
   },
   {
    "base": "pipe.and.drop",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2022",
    "categories": [
     "home"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "water-main"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "water-main",
    "variants": [
     {
      "name": "pipe.and.drop",
@@ -74262,8 +74292,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "pizza.slice",
@@ -74836,20 +74866,22 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "play.square.stack",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2022.1",
    "categories": [
     "media"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "video-library"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "video-library",
    "variants": [
     {
      "name": "play.square.stack",
@@ -74862,8 +74894,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "play.tv",
@@ -75942,8 +75974,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "pointer.arrow.click",
@@ -75994,13 +76026,15 @@
   },
   {
    "base": "pointer.arrow.ipad",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "pointer-off"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "pointer-off",
    "variants": [
     {
      "name": "pointer.arrow.ipad",
@@ -76033,8 +76067,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "pointer.arrow.ipad.and.square.on",
@@ -76054,8 +76088,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "pointer.arrow.ipad.rays",
@@ -76075,8 +76109,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "pointer.arrow.motionlines",
@@ -78909,16 +78943,18 @@
   },
   {
    "base": "rectangle.3.group.bubble",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2023",
    "categories": [
     "accessibility",
     "communication"
    ],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "workspace-chat"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "workspace-chat",
    "variants": [
     {
      "name": "rectangle.3.group.bubble",
@@ -78931,8 +78967,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "rectangle.3.group.bubble.left",
@@ -78955,8 +78991,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "rectangle.3.offgrid",
@@ -79003,8 +79039,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "maybe",
+   "theme": null
   },
   {
    "base": "rectangle.3.portrait.pano",
@@ -79053,8 +79089,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "rectangle.and.hand.point.up.left",
@@ -79102,8 +79138,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "rectangle.and.paperclip",
@@ -79177,13 +79213,15 @@
   },
   {
    "base": "rectangle.arrowtriangle.2.inward",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "fit-to-frame"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "fit-to-frame",
    "variants": [
     {
      "name": "rectangle.arrowtriangle.2.inward",
@@ -79191,18 +79229,20 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "rectangle.arrowtriangle.2.outward",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2020",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "fill-frame"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "fill-frame",
    "variants": [
     {
      "name": "rectangle.arrowtriangle.2.outward",
@@ -79210,8 +79250,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "rectangle.bottomhalf.filled",
@@ -79552,8 +79592,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "rectangle.grid.1x2",
@@ -79576,18 +79616,20 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "rectangle.grid.1x3",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2025",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "rows"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "rows",
    "variants": [
     {
      "name": "rectangle.grid.1x3",
@@ -79600,8 +79642,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "rectangle.grid.2x2",
@@ -79650,18 +79692,20 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": "out",
+   "theme": null
   },
   {
    "base": "rectangle.grid.3x2",
-   "status": "todo",
+   "status": "covered",
    "firstRelease": "2019",
    "categories": [],
-   "opalDrawn": [],
+   "opalDrawn": [
+    "grid-3x2"
+   ],
    "opalPlanned": [],
-   "batch": null,
-   "batchName": null,
+   "batch": 15,
+   "batchName": "grid-3x2",
    "variants": [
     {
      "name": "rectangle.grid.3x2",
@@ -79674,8 +79718,8 @@
      "appleOnly": false
     }
    ],
-   "scope": "relevant",
-   "theme": "Windows, layout and pointer"
+   "scope": null,
+   "theme": null
   },
   {
    "base": "rectangle.grid.3x3",
