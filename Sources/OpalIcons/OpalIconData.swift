@@ -877,6 +877,28 @@ public extension OpalIcon {
     static let sharedWithYou = OpalIcon(name: "shared-with-you", status: .draft)
     static let mosaic = OpalIcon(name: "mosaic", status: .draft)
     static let shadow = OpalIcon(name: "shadow", status: .draft)
+    static let installFailed = OpalIcon(name: "install-failed", status: .draft)
+    static let typingFocus = OpalIcon(name: "typing-focus", status: .draft)
+    static let dragBetween = OpalIcon(name: "drag-between", status: .draft)
+    static let resizeCorner = OpalIcon(name: "resize-corner", status: .draft)
+    static let snapWindow = OpalIcon(name: "snap-window", status: .draft)
+    static let privateSessions = OpalIcon(name: "private-sessions", status: .draft)
+    static let showToolbar = OpalIcon(name: "show-toolbar", status: .draft)
+    static let hideToolbar = OpalIcon(name: "hide-toolbar", status: .draft)
+    static let closeMiniWindow = OpalIcon(name: "close-mini-window", status: .draft)
+    static let pointerOff = OpalIcon(name: "pointer-off", status: .draft)
+    static let workspaceChat = OpalIcon(name: "workspace-chat", status: .draft)
+    static let shareContact = OpalIcon(name: "share-contact", status: .draft)
+    static let multipleChoice = OpalIcon(name: "multiple-choice", status: .draft)
+    static let teams = OpalIcon(name: "teams", status: .draft)
+    static let emailContact = OpalIcon(name: "email-contact", status: .draft)
+    static let duplicateContact = OpalIcon(name: "duplicate-contact", status: .draft)
+    static let waterMain = OpalIcon(name: "water-main", status: .draft)
+    static let videoLibrary = OpalIcon(name: "video-library", status: .draft)
+    static let fitToFrame = OpalIcon(name: "fit-to-frame", status: .draft)
+    static let fillFrame = OpalIcon(name: "fill-frame", status: .draft)
+    static let rows = OpalIcon(name: "rows", status: .draft)
+    static let grid3x2 = OpalIcon(name: "grid-3x2", status: .draft)
     static let budget = OpalIcon(name: "budget", status: .draft)
     static let calculator = OpalIcon(name: "calculator", status: .draft)
     static let cashFlow = OpalIcon(name: "cash-flow", status: .draft)
@@ -1768,6 +1790,28 @@ public extension OpalIcon {
         sharedWithYou,
         mosaic,
         shadow,
+        installFailed,
+        typingFocus,
+        dragBetween,
+        resizeCorner,
+        snapWindow,
+        privateSessions,
+        showToolbar,
+        hideToolbar,
+        closeMiniWindow,
+        pointerOff,
+        workspaceChat,
+        shareContact,
+        multipleChoice,
+        teams,
+        emailContact,
+        duplicateContact,
+        waterMain,
+        videoLibrary,
+        fitToFrame,
+        fillFrame,
+        rows,
+        grid3x2,
         budget,
         calculator,
         cashFlow,

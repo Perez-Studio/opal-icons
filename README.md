@@ -15,6 +15,7 @@ Latest release: **v0.0.1**. See the [release](https://github.com/Perez-Studio/op
 
 More detail:
 - [docs/icons.md](docs/icons.md): every icon with a preview, by section.
+- [docs/browser.html](docs/browser.html): open it locally to search every icon and group by batch, category, product or status.
 - [docs/triage.md](docs/triage.md): the undrawn SF Symbols families sorted into relevant, twins, maybe and out of scope, with the proposed batches 15–25. Each batch has a GitHub issue; the [roadmap issue](https://github.com/Perez-Studio/opal-icons/issues/21) tracks them all.
 - [docs/drawing-rules.md](docs/drawing-rules.md): the grid, line weight, size and spacing rules, and how icons map to SF Symbols.
 - [docs/workflow.md](docs/workflow.md): picking, drawing, checking and adding a batch, the review pages, the tools and CI.

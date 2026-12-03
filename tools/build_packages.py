@@ -7,6 +7,7 @@ Outputs:
   packages/svelte/src/icons/<name>.js + index.js    icon data for <OpalIcon icon={...} />
   Sources/OpalIcons/OpalIconData.swift              Swift names and statuses for Image(opal: .session)
   docs/icons.md + docs/previews/<name>.svg          browsable catalogue on GitHub
+  docs/browser.html                                 local page with search and grouping (template: tools/pages/browser.html)
 
 The SF Symbol templates (Sources/OpalIcons/Resources/OpalIcons.xcassets) need macOS:
   sh tools/make_symbols.sh
@@ -96,6 +97,9 @@ def outputs():
         md += ['</table>', '']
     files['docs/icons.md'] = '\n'.join(md)
 
+    # Local browser: docs/browser.html, one self-contained page with search and grouping
+    files['docs/browser.html'] = browser_page(sections, known, title, blurb)
+
     # React
     lines = [f'// {HEADER}', "import { createIcon } from './createIcon.js';", '']
     meta = []
@@ -129,6 +133,45 @@ def outputs():
            *[f'        {swift_id(i["name"])},' for i in ICONS], '    ]', '}', '']
     files['Sources/OpalIcons/OpalIconData.swift'] = '\n'.join(sw)
     return files
+
+
+def browser_page(sections, order, title, blurb):
+    """Fill tools/pages/browser.html with every icon's drawing and metadata. Categories are the triage themes of each
+    icon's SF Symbol family; products come from the batch picks, or the icon's sources for the first set."""
+    from triage import theme_of
+    sfj = json.load(open(os.path.join(REPO, 'sf-symbols.json')))
+    fam_of = {}
+    for f in sfj['families']:
+        for n in f['opalDrawn']:
+            fam_of.setdefault(n, f['base'])
+    pick = {p['name']: p for k, v in SRC.items() if re.fullmatch(r'batch\d+', k) for p in v}
+    aliases = {}
+    for a in SRC['aliases']:
+        aliases.setdefault(a['icon'], []).append(a['alias'])
+    products = ('Admiral', 'Downballot', 'Shared')
+    data = []
+    for i in ICONS:
+        p = pick.get(i['name'], {})
+        fam = p.get('sfFamily') or fam_of.get(i['name'], '')
+        prod = [p['product']] if p.get('product') else [s for s in i['sources'] if s in products] or ['Shared']
+        data.append({'n': i['name'], 'l': i['label'], 's': i['status'], 'b': i['category'], 'bt': title.get(i['category'], i['category']),
+                     'c': theme_of(fam) if fam else 'Other', 'p': prod, 'fam': fam, 'sf': p.get('sf') or fam, 'w': p.get('why', ''),
+                     'note': i.get('note', ''), 'a': sorted(aliases.get(i['name'], [])), 'f': i['fill'], 'd': i['stroke'],
+                     'r': pascal(i['name']) + 'Icon', 'sw': swift_id(i['name'])})
+    from triage import THEMES
+    cats = [t for t, _ in THEMES] + ['Other']
+    used = lambda key, ids: [g for g in ids if any(g in (d[key] if isinstance(d[key], list) else [d[key]]) for d in data)]
+    groups = {
+        'batch': [{'id': c, 'title': title.get(c, c), 'blurb': blurb.get(c, '')} for c in order],
+        'category': [{'id': c, 'title': c} for c in used('c', cats)],
+        'product': [{'id': c, 'title': c} for c in used('p', products)],
+        'status': [{'id': s, 'title': t} for s, t in (('set', 'Reviewed set'), ('draft', 'Drafts'), ('mockup', 'From mockups'))],
+    }
+    payload = json.dumps({'version': SRC['version'], 'style': {'sw': SW, 'fo': FO}, 'groups': groups, 'icons': data},
+                         separators=(',', ':')).replace('</', '<\\/')
+    page = open(os.path.join(HERE, 'pages', 'browser.html')).read()
+    page = re.sub(r'<!-- Template for docs/browser\.html.*?-->', f'<!-- {HEADER} Open it in a browser. -->', page)
+    return page.replace('/*DATA*/null', payload)
 
 
 def stale_symbols():
