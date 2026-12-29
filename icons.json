@@ -925,6 +925,46 @@
       "note": "Drawn inline in Desktop, Offline state"
     },
     {
+      "name": "logo-linkedin",
+      "label": "LinkedIn logo",
+      "category": "brands",
+      "status": "draft",
+      "sources": [
+        "Brands"
+      ],
+      "note": "Brands draft, ready for design review"
+    },
+    {
+      "name": "logo-github",
+      "label": "GitHub logo",
+      "category": "brands",
+      "status": "draft",
+      "sources": [
+        "Brands"
+      ],
+      "note": "Brands draft, ready for design review"
+    },
+    {
+      "name": "logo-dribbble",
+      "label": "Dribbble logo",
+      "category": "brands",
+      "status": "draft",
+      "sources": [
+        "Brands"
+      ],
+      "note": "Brands draft, ready for design review"
+    },
+    {
+      "name": "logo-x",
+      "label": "X logo",
+      "category": "brands",
+      "status": "draft",
+      "sources": [
+        "Brands"
+      ],
+      "note": "Brands draft, ready for design review"
+    },
+    {
       "name": "arrow-left",
       "label": "Arrow left",
       "category": "batch1",

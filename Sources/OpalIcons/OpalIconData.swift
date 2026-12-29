@@ -101,6 +101,10 @@ public extension OpalIcon {
     static let arrowRight = OpalIcon(name: "arrow-right", status: .mockup)
     static let checkCircle = OpalIcon(name: "check-circle", status: .mockup)
     static let network = OpalIcon(name: "network", status: .mockup)
+    static let logoLinkedin = OpalIcon(name: "logo-linkedin", status: .draft)
+    static let logoGithub = OpalIcon(name: "logo-github", status: .draft)
+    static let logoDribbble = OpalIcon(name: "logo-dribbble", status: .draft)
+    static let logoX = OpalIcon(name: "logo-x", status: .draft)
     static let arrowLeft = OpalIcon(name: "arrow-left", status: .draft)
     static let minus = OpalIcon(name: "minus", status: .draft)
     static let menu = OpalIcon(name: "menu", status: .draft)
@@ -1014,6 +1018,10 @@ public extension OpalIcon {
         arrowRight,
         checkCircle,
         network,
+        logoLinkedin,
+        logoGithub,
+        logoDribbble,
+        logoX,
         arrowLeft,
         minus,
         menu,

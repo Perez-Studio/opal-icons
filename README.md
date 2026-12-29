@@ -6,9 +6,10 @@ The icon set for Admiral, Downballot and Hacienda: a 24 px grid, one 1.6 px roun
 
 Latest release: **v0.0.1**. See the [release](https://github.com/Perez-Studio/opal-icons/releases/tag/v0.0.1).
 
-- **888 icons:**
+- **914 icons:**
   - 90 reviewed (`set`), from the original Admiral set: 48 concept icons and 42 interface icons.
-  - 789 drafts from batches 1–14 and 26, waiting for design review.
+  - 811 drafts from batches 1–15 and 26, waiting for design review.
+  - 4 brand logos (LinkedIn, GitHub, Dribbble and X), also drafts.
   - 9 found in mockups and not yet added to the set.
 - **SF Symbols coverage:** of 3,802 families, 857 have an Opal icon and 2,530 are still to draw. 287 are restricted to Apple products and 128 come from type, so neither group gets drawn. Of the 2,530, 545 are relevant to the products ([docs/triage.md](docs/triage.md)).
 - **59 aliases** map names used in the mockups and in Hacienda to existing icons. Weak matches are marked for their own icon.
@@ -125,7 +126,7 @@ Icon names are part of the API. Adding or redrawing icons is a minor or patch re
 
 ## Known gaps
 
-- **Drafts need review.** 776 icons are drafts. Promote one by setting its `status` to `"set"` in `icons.json`.
+- **Drafts need review.** 815 icons are drafts. Promote one by setting its `status` to `"set"` in `icons.json`.
 - **No batch picker.** The script that picked batches was lost; picks are made by hand from `sf-symbols.json` for now (see [docs/workflow.md](docs/workflow.md)).
 - **SF Symbols are outline-only.** There are no filled variants yet for screens that want the soft-fill look on iOS.
 - **Not in the apps yet.** Admiral and Downballot still draw their icons inline; they should move to the packages, using the aliases in `icons.json` to map old names.
