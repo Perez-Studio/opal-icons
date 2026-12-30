@@ -4,6 +4,8 @@ Usage:
   python3 -I tools/update.py drawn 14 "Section blurb for the Opal Icons page."
       Reads tools/batches/batch14_icons.json, writes svg/<name>.svg and adds the icons' metadata to icons.json, marks the
       batch's SF families covered in sf-symbols.json/.csv, and rewrites both pages in tools/pages.
+  python3 -I tools/update.py section brands Brands "Section blurb for the Opal Icons page."
+      Adds or refreshes a section with no SF Symbols families (such as brand logos) from tools/batches/brands_icons.json.
   python3 -I tools/update.py verify
       Checks that the pages' embedded data matches the repo JSON (no changes made).
 
@@ -128,7 +130,46 @@ def drawn(k, blurb):
     print(f'Batch {k}: {len(batch)} icons. icons.json now {len(icons["icons"])} icons; SF covered {cov}, to draw {todo}.')
 
 
+def section(cat, title, blurb):
+    """Adds icons that have no SF Symbols family. The section sits after the mockups, ahead of the numbered batches."""
+    icons, _, opal, sf = load()
+    batch = json.load(open(os.path.join(HERE, 'batches', f'{cat}_icons.json')))['icons']
+    taken = {i['name'] for i in icons['icons'] if i['category'] != cat} & set(batch)
+    assert not taken, f'names already used: {taken}'
+    status = {i['name']: i['status'] for i in icons['icons'] if i['category'] == cat}
+    rest = [i for i in icons['icons'] if i['category'] != cat]
+    new = []
+    for name, (label, f, o, _sf) in batch.items():
+        opal_data.write_svg(name, f, o)
+        new.append({'name': name, 'label': label, 'category': cat, 'status': status.get(name, 'draft'), 'fill': f, 'stroke': o,
+                    'sources': [title], 'note': f'{title} draft, ready for design review'})
+    at = next(k for k, i in enumerate(rest) if i['category'] == 'batch1')
+    icons['icons'] = rest[:at] + new + rest[at:]
+    opal_data.save_meta(json.loads(json.dumps(icons)))
+
+    opal = DATA_RE.sub(lambda m: 'const DATA = ' + dumps(page_data(icons)) + ';', opal, count=1)
+    if f'id="s-{cat}"' not in opal:
+        sec = (f'  <details class="sec" id="s-{cat}" data-key="{cat}" open><summary class="sec-head"><span class="chev" aria-hidden="true"></span>'
+               f'<h2 id="h-{cat}">{title} <span class="cnt" id="c-{cat}"></span></h2><p>{blurb}</p></summary>'
+               f'<div class="grid" id="g-{cat}"></div></details>\n')
+        m = re.search(r'^.*id="s-batch1".*$', opal, re.M)
+        opal = opal[:m.start()] + sec + opal[m.start():]
+        assert opal.count("'batch1',") == 2, opal.count("'batch1',")
+        opal = opal.replace("'batch1',", f"'{cat}', 'batch1',")
+    open(OPAL_PAGE, 'w').write(opal)
+
+    d = json.loads(D_RE.search(sf).group(1))
+    for i in new:
+        d['opal'][i['name']] = [i['fill'], i['stroke']]
+    sf = D_RE.sub(lambda m: 'const D = ' + dumps(d) + ';', sf, count=1)
+    open(SF_PAGE, 'w').write(sf)
+    print(f'{title}: {len(batch)} icons. icons.json now {len(icons["icons"])} icons.')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'verify':
         sys.exit(0 if verify() else 1)
-    drawn(int(sys.argv[2]), sys.argv[3])
+    if sys.argv[1] == 'section':
+        section(*sys.argv[2:5])
+    else:
+        drawn(int(sys.argv[2]), sys.argv[3])

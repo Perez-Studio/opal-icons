@@ -60,6 +60,16 @@ python3 -I tools/audit.py
 
 `update.py drawn` writes `svg/<name>.svg` for each icon, adds the metadata to `icons.json` with status `draft`, marks the families `covered` in `sf-symbols.json` and the CSV, and rewrites both review pages in `tools/pages/`. `update.py verify` checks the pages still match the repo data.
 
+### Icons with no SF Symbols family
+
+Brand logos have no SF Symbols family, so they skip the pick list and sit in their own `brands` section. Draw them in `tools/batches/draw_brands.py`, name them `logo-<brand>`, check them as in step 3, then run:
+
+```bash
+python3 -I tools/update.py section brands Brands "Section blurb for the Opal Icons page."
+```
+
+Follow it with the same `build_packages.py`, `make_symbols.sh` and `audit.py` steps as a batch.
+
 ## 5. Review pages
 
 `tools/pages/` holds two HTML pages that are published as private Claude artifacts:
